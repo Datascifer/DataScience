@@ -1,0 +1,22 @@
+name: Applied labs
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-platform.txt
+      - run: python -m unittest discover -s platform_lab/tests -v
+      - run: sudo apt-get update && sudo apt-get install -y r-base-core
+      - run: Rscript platform_lab/check.R
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: torchrun --standalone --nproc-per-node=2 -m platform_lab.ddp
