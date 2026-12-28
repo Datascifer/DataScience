@@ -543,3 +543,19 @@ flowchart TD
 ```
 
 [Validation jobs](../.github/workflows/labs.yml) · [CUDA dispatch](../.github/workflows/cuda.yml) · [Publication](../.github/workflows/release.yml)
+
+## Dashboard templates
+
+The [dashboard guide](../dashboards/README.md) covers three interfaces. Both browser pages share the same JavaScript calculations. Streamlit reads the ledger directly with pandas. The [dashboard workflow](../.github/workflows/dashboards.yml) checks each runtime and builds the static assets.
+
+```mermaid
+flowchart TD
+  G[Seeded solar generator] --> C[Daily site ledger]
+  C --> P[pandas]
+  C --> J[JavaScript metrics]
+  P --> S[Streamlit and Plotly]
+  J --> R[React and TypeScript overview]
+  J --> D[D3 calendar matrix]
+  R --> V[Vite static bundle]
+  D --> V
+```

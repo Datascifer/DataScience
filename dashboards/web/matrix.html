@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Current · Daily matrix</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b
+          ><i
+            ><svg width="21" height="21" viewBox="0 0 24 24">
+              <path fill="white" d="M14 1 2 14h9l-1 9 12-13h-9z" /></svg></i
+          >Current</b
+        ><a href="./index.html">Overview</a
+        ><a aria-current="page" href="./matrix.html">Daily matrix</a
+        ><a href="./index.html#ledger">Data</a><small>Synthetic data</small>
+      </nav>
+    </header>
+    <main>
+      <div class="between heading">
+        <div>
+          <h1>Daily matrix</h1>
+          <small id="dates"></small>
+        </div>
+        <div class="actions">
+          <select id="field" aria-label="Metric"></select
+          ><select id="site" aria-label="Site"></select
+          ><button class="export">Export CSV</button>
+        </div>
+      </div>
+      <section class="panel">
+        <div class="between">
+          <h2>Weekly patterns</h2>
+          <small>180 days · Select a day to inspect</small>
+        </div>
+        <div class="scroll" id="heat"></div>
+        <small id="key"></small>
+      </section>
+      <section class="panel" style="margin-top: 20px">
+        <div class="between">
+          <h2 id="selected"></h2>
+          <strong id="sum"></strong>
+        </div>
+        <div id="bars"></div>
+      </section>
+      <footer>
+        Each column starts on Monday. Blank cells fall outside the dataset.
+        Hover, click or focus a day to read its values.
+      </footer>
+    </main>
+    <script type="module" src="./matrix.js"></script>
+  </body>
+</html>
