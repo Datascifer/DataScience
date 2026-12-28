@@ -450,3 +450,39 @@ flowchart LR
     C -->|Yes| A[Answer and source key]
     C -->|No| U
 ```
+
+## Phase IX | [Reinforcement learning](../reinforcement_learning/)
+
+```text
+       Courier MDP                         Tank level
+       /    |     \                             |
+   solver  live   logged routes          DDPG / TD3 / SAC
+      |    agents   |      |                    |
+      |      |    BC/CQL  fitted model          |
+      +------+-------+------+-------------------+
+                         |
+                paired evaluation      bandits + games
+                         |                    |
+                         +------- run.py -----+
+                                    |
+                  SQLite / MLflow / PNG / CSV
+                                    |
+                              base R checks
+```
+
+[GitDiagram](https://gitdiagram.com/Datascifer/DataScience) tracks the default branch. The following diagram covers Phase IX before merge.
+
+```mermaid
+flowchart LR
+    A[Seeded route generator] --> B[Fixed transition dataset]
+    B --> C[Behavioral cloning]
+    B --> D[Conservative Q-learning]
+    B --> E[Learned transition table]
+    E --> F[Backward induction]
+    C --> G[Paired evaluation]
+    D --> G
+    F --> G
+    H[Online policies] --> G
+    I[Exact optimal policy] --> G
+    G --> J[Seed stability and return plots]
+```
