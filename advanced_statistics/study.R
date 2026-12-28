@@ -17,4 +17,4 @@ plot(survfit(Surv(duration, observed) ~ 1,data=d),xlab="Time",ylab="Survival")
 invisible(dev.off())
 # Default fixture checks
 print(c(ipw,iv,did,mixed,smooth,cox))
-stopifnot(max(abs(c(ipw,iv,did,mixed,smooth,-diff(ab$estimate))-2))<.25,abs(cox-.5)<.15)
+stopifnot(max(abs(c(ipw,iv,did,mixed,smooth,diff(ab$estimate))-2))<.25,abs(cox-.5)<.15)
