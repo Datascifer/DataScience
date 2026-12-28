@@ -1,11 +1,12 @@
-# DataScience v1.3.0
+# DataScience v1.4.0
 
-[Private dashboard quickstart](https://github.com/Datascifer/DataScience/blob/v1.3.0/dashboards/private/README.md) · [Architecture](https://github.com/Datascifer/DataScience/blob/v1.3.0/docs/architecture.md)
+**Breaking change for the private dashboard.** Production requires OpenID Connect and a verified provider MFA context. Provision a new identity binding and site grants before upgrading. Local Compose keeps password login for synthetic examples.
 
-- Adds a Django report with session login, password validation, login throttling, site assignments and a separate CSV export permission.
-- Includes SQLite and PostgreSQL configuration, schema migrations, an atomic import command, Gunicorn, a non-root image and a local Docker Compose stack.
-- Tests access boundaries, revocation, CSRF, logout, financial totals, import rollback, readiness and container startup.
+[Production configuration and rollout](https://github.com/Datascifer/DataScience/blob/v1.4.0/dashboards/private/DEPLOYMENT.md) · [Architecture](https://github.com/Datascifer/DataScience/blob/v1.4.0/docs/architecture.md)
 
-Use DataScience-1.3.0.zip for the private application. The separate dashboard-static.zip contains three public examples with embedded synthetic data. It has no login. Check both archives with `sha256sum -c SHA256SUMS`.
+- Adds managed sign-in with PKCE, signed ID token checks, fresh MFA evidence and session revocation.
+- Supports an optional Azure managed identity for PostgreSQL connections.
+- Adds host-only secure cookies, browser security headers, a loopback TLS test and a read-only deployment validator.
+- Covers SQLite and PostgreSQL with simulated identity-provider responses and Azure credentials. Live tenant, public ingress and cloud database validation are deployment steps.
 
-No account, credential, database contents or live deployment is included with the private app.
+Use DataScience-1.4.0.zip for the private app. The separate dashboard-static.zip includes public synthetic examples only. Verify both with SHA256SUMS.

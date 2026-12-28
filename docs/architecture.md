@@ -583,3 +583,22 @@ flowchart TD
 ```
 
 The local container stack waits for a healthy PostgreSQL service and successful migrations before starting Gunicorn. The production profile expects an external HTTPS endpoint and PostgreSQL certificate verification.
+
+## v1.4.0 managed identity and HTTPS
+
+The [production guide](../dashboards/private/DEPLOYMENT.md) describes two independent identities. OpenID Connect authenticates staff. An optional Azure managed identity authenticates the application to PostgreSQL. The static dashboard examples remain public.
+
+```mermaid
+flowchart TD
+  U[Browser] --> T[HTTPS ingress]
+  T --> D[Django]
+  D --> I[OIDC provider and MFA]
+  I --> C[Verified ID token and MFA context]
+  C --> B[Issuer and subject binding]
+  B --> S[Site and export checks]
+  S --> P[PostgreSQL over TLS]
+  A[Azure managed identity] --> R[Database runtime role]
+  R --> P
+```
+
+[Session checks](../dashboards/private/current/identity.py) · [Database adapter](../dashboards/private/current/azure_pg/base.py) · [Deployment validator](../dashboards/private/ledger/management/commands/validate_deployment.py) · [Identity tests](../dashboards/private/ledger/test_identity.py)

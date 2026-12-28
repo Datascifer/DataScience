@@ -29,7 +29,7 @@ npm run dev
 
 Open Overview, Daily matrix or Flows. For the separate Next.js app, run `npm run portal` from the same folder. Keep the ledger in its original location. The report uses a [Card](web/portal/components/card.tsx) adapted from [shadcn/ui](https://ui.shadcn.com/docs/components/card) under its [MIT license](web/portal/components/LICENSE.txt).
 
-For a prebuilt example, extract [dashboard-static.zip](https://github.com/Datascifer/DataScience/releases/download/v1.3.0/dashboard-static.zip), run `python -m http.server 8080 --bind 127.0.0.1` inside the extracted folder and open http://127.0.0.1:8080. The static bundle embeds every row. Use only data that viewers may download.
+For a prebuilt example, extract [dashboard-static.zip](https://github.com/Datascifer/DataScience/releases/download/v1.4.0/dashboard-static.zip), run `python -m http.server 8080 --bind 127.0.0.1` inside the extracted folder and open http://127.0.0.1:8080. The static bundle embeds every row. Use only data that viewers may download.
 
 ```sh
 cd dashboards

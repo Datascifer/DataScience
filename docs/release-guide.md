@@ -1,8 +1,10 @@
-# DataScience v1.3.0 | Reproduction and visualization guide
+# DataScience v1.4.0 | Reproduction and visualization guide
+
+[Managed sign-in and staging validation](../dashboards/private/DEPLOYMENT.md)
 
 [Private dashboard and deployment guide](../dashboards/private/README.md)
 
-[Dashboard and data application guide](../dashboards/README.md) · [Tested static bundle](https://github.com/Datascifer/DataScience/releases/download/v1.3.0/dashboard-static.zip)
+[Dashboard and data application guide](../dashboards/README.md) · [Tested static bundle](https://github.com/Datascifer/DataScience/releases/download/v1.4.0/dashboard-static.zip)
 
 [Visualization galleries](gallery/README.md) · [CPU and CUDA benchmark protocol](../benchmarks/README.md)
 

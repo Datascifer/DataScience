@@ -6,10 +6,12 @@
   <p>Review production and export data for your assigned sites.</p>
   <form method="post">
     {% csrf_token %}
+    {% if managed %}<button>Continue with organization MFA</button>{% else %}
     {% if form.errors %}<p role="alert">Sign-in failed. Check your username and password.</p>{% endif %}
     {{ form.username.label_tag }}{{ form.username }}
     {{ form.password.label_tag }}{{ form.password }}
     <button>Sign in</button>
+    {% endif %}
   </form>
 </section>
 {% endblock %}

@@ -1,5 +1,7 @@
 # Current · Private solar dashboard
 
+**v1.4.0 production change** · Read the [managed identity and MFA guide](DEPLOYMENT.md) before upgrading. Local accounts and password login below are for local testing.
+
 Use this Django application when the server must restrict which sites a reader can see. It shares the public examples’ CSV schema. It has its own database, access checks and deployment. Never put confidential data in the sibling web bundle or in Git.
 
 ![Authenticated site report with synthetic data](../previews/private.png)
@@ -60,11 +62,11 @@ The [importer](ledger/management/commands/import_solar.py) upserts by site and d
 
 ## Deployment checklist
 
-1. Build with `docker build -t current:1.3.0 .`. Use the [Dockerfile](Dockerfile) independently of the local Compose settings. The image excludes the sample CSV and local credentials.
-2. Supply a stable random DJANGO_SECRET_KEY, CURRENT_HOST (one bare hostname), PGHOST, PGDATABASE, PGUSER, PGPASSWORD and optionally PGPORT. Use a secret manager. The default production profile requires PostgreSQL with verify-full. Set PGSSLROOTCERT to a mounted, readable CA certificate path and use the server certificate’s DNS name.
+1. Build with `docker build -t current:1.4.0 .`. Use the [Dockerfile](Dockerfile) independently of the local Compose settings. The image excludes the sample CSV and local credentials.
+2. Supply a stable random DJANGO_SECRET_KEY, CURRENT_HOST (one bare hostname), PGHOST, PGDATABASE, PGUSER, the OIDC and database settings in the [production guide](DEPLOYMENT.md) and optionally PGPORT. Use a secret manager. The default production profile requires PostgreSQL with verify-full. Set PGSSLROOTCERT to a mounted, readable CA certificate path and use the server certificate’s DNS name.
 3. Back up the database. Run `python manage.py migrate --noinput` once as a migration job before starting workers. Use a non-owner runtime role with only the necessary schema, table and sequence permissions. For data loading, mount a trusted CSV read-only and run `python manage.py import_solar /path/to/file.csv`.
 4. Terminate HTTPS at a trusted ingress. Only set TRUST_TLS_PROXY=1 when it overwrites X-Forwarded-Proto and direct access to the app is blocked. Forward the approved Host header. Probe /ready/ through HTTPS. Do not cache authenticated responses.
 5. Run `python manage.py check --deploy` with real settings. HSTS starts at one hour. Subdomain coverage and preload remain off pending domain-wide review (W005 and W021). Run `python production_check.py` for isolated settings assertions using temporary values. This does not connect to a production database.
-6. Test sign-in, revocation and export on staging. Schedule `python manage.py clearsessions`, review log retention and rehearse backup restoration. Evaluate MFA or managed identity before allowing sensitive workloads. Roll back to a prior image only after confirming schema compatibility.
+6. Test sign-in, revocation and export on staging. Schedule `python manage.py clearsessions`, review log retention and rehearse backup restoration. Run `python manage.py validate_deployment` and verify a real MFA challenge before switching traffic. Roll back to a prior image only after confirming schema compatibility.
 
 References include the [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [Axes configuration](https://django-axes.readthedocs.io/en/latest/4_configuration.html), [PostgreSQL TLS modes](https://www.postgresql.org/docs/16/libpq-ssl.html) and [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/).
