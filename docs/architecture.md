@@ -300,3 +300,74 @@ Reference labels and latent coordinates join only after fitting, for metrics and
 visuals. Clustering fits original standardized inputs rather than the display
 projection; NMF has its own nonnegative-input path. No external data or cloud
 services are used.
+
+## Phase V: Time series and temporal validation
+
+[Interactive GitDiagram](https://gitdiagram.com/datascifer/datascience) depicts
+the default branch; regenerate after integration. This ASCII map follows the
+checked-out branch.
+
+```text
+ +------------------------------------+
+ | data/generate_phase_v.py           |
+ | seed / trend / season / AR / noise |
+ | regimes / variance / anomalies    |
+ +-----------------+------------------+
+                   |
+                   v
+ +------------------------------------+
+ | DAILY CSV: schema / ordered dates  |
+ | truth metadata kept separate       |
+ +-----------------+------------------+
+                   |
+       +-----------+-----------+-------------------------------------+
+       |                       |                                     |
+       v                       v                                     v
+ +-----------+         +-------------------+                +--------------------+
+ | POINT    |         | CONDITIONAL       |                | ANOMALY / BREAK    |
+ | FORECAST |         | VARIANCE          |                | DETECTION          |
+ | 16 models|         | constant/EWMA/GARCH|               | 3 causal / 2 offline|
+ +-----+-----+         +----------+--------+                +----------+---------+
+       |                          |                                    |
+       v                          v                                    v
+ +-----------------------+   +------------------+            +-------------------+
+ | DEVELOPMENT ONLY      |   | Rolling one-step |            | Training-only     |
+ | temporal folds        |   | variance, QLIKE  |            | frozen detector   |
+ | train -> gap -> valid |   | proxy vs truth   |            | online scores     |
+ | choose CV winner      |   +------------------+            | offline PELT/Binseg|
+ +----------+------------+                                   +---------+---------+
+            |                                                          |
+            v                                                          |
+ +-----------------------+                                             |
+ | final refit / gap     |                                             |
+ | --> untouched holdout |                                             |
+ | MAE/RMSE/MASE/interval|                                             |
+ +-----------+-----------+                                             |
+             +---------------------------+-----------------------------+
+                                         v
+                         +-------------------------------+
+                         | temporal plots / CSV / HTML   |
+                         | ACF/PACF/STL (retrospective)   |
+                         | outputs/phase_v/              |
+                         +-------------------------------+
+
+  SQLite shortcuts -> DuckDB / PostgreSQL / Snowflake SQL dialects
+                  -> native DuckDB + translation parity
+                  -> optional native PostgreSQL in disposable CI service
+
+  Python + R verification -> .github/workflows/test.yml
+  Base R forecasting + temporal test -> tests/r/test_phase_v.R
+```
+
+[Forecasting](../time_series/forecasting/backtest.py) ·
+[Variance](../time_series/volatility/backtest.py) ·
+[Point anomalies](../time_series/anomalies/detect.py) ·
+[Retrospective change points](../time_series/anomalies/change_points.py) ·
+[Data dictionary](../data/synthetic/phase_v/README.md) ·
+[SQL dialects](../sql/dialects/README.md) ·
+[Phase V tests](../tests/test_phase_v.py).
+
+Future-known regressors require explicit availability at forecast origin;
+future companion observations and synthetic truth never enter the forecasts.
+For point anomaly detection, actual observations are received sequentially.
+A retrospective segmentation or decomposition is not an online forecast.

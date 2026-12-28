@@ -1,0 +1,11 @@
+{
+  "n": 240,
+  "seed": 44,
+  "period": 7,
+  "trend": 0.035,
+  "season_amplitude": 3.0,
+  "autocorrelation": 0.7,
+  "noise": 0.65,
+  "anomaly_rate": 0.04,
+  "regime_shift": 5.0
+}

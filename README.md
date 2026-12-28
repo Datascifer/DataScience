@@ -22,6 +22,7 @@
 [Classical ML](machine_learning/README.md) |
 [Advanced unsupervised learning](unsupervised_learning/README.md) |
 [SQL shortcuts](sql/README.md) |
+[Time series](time_series/README.md) |
 [Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
@@ -78,11 +79,13 @@ data/
   generate_phase_ii.py       # probability and inference fixtures
   generate_phase_iii.py      # classical ML fixtures
   generate_phase_iv.py       # advanced unsupervised fixtures
+  generate_phase_v.py        # configurable daily time series
   generate_complex.py        # configurable multivariable data generation
   synthetic/                 # Phase I CSV files + Phase II subfolder
     phase_ii/                # distribution, joint, inference, diagnostic data
     phase_iii/               # 11 supervised-learning data scenarios
     phase_iv/                # 10 unsupervised-learning fixtures
+    phase_v/                 # eight time-series fixtures
     complex/                 # parameterized regression recipe and sample
 visualization/
   common.py                  # shared output helpers and command-line runner
@@ -116,12 +119,21 @@ unsupervised_learning/
   dimensionality_reduction/  # 11 embeddings
   evaluation/                # partition metrics, stability, sensitivity
   visualization/             # static and interactive diagnostics
+time_series/
+  forecasting/              # chronological CV, 16 model configurations
+  volatility/               # one-step GARCH/EWMA variance
+  anomalies/                # causal point alarms and retrospective breaks
+  diagnostics/              # STL, stationarity, ACF/PACF
+  visualization/            # static and interactive temporal plots
 sql/
+  dialects/                  # DuckDB, PostgreSQL, Snowflake templates
   shortcuts.sql              # 13 SQL examples
   run_shortcuts.py           # local SQLite executor
 docs/
   architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
+  test_phase_v.py            # forecasts, leakage invariants, SQL dialects
+  r/test_phase_v.R            # base R numerical and plot tests
   test_phase_iv.py           # clustering, embeddings, generator and SQL
   test_phase_iii.py          # supervised ML and pipeline integration
   test_phase_ii.py           # probability and inference calculations / plots
@@ -130,6 +142,8 @@ requirements.txt
 requirements-ml.txt
 requirements-tracking.txt
 requirements-unsupervised.txt
+requirements-time-series.txt
+requirements-ci.txt
 ```
 
 Every visualization scenario and clustering folder contains a
@@ -298,3 +312,32 @@ Cluster labels and latent coordinates are strictly excluded from fitted inputs.
 Internal scores and embeddings are exploratory, not proof of true populations.
 All generated outputs are ignored by Git; small reference CSVs are included.
 R execution requires an installed R runtime.
+
+
+## Phase V — Time series, forecasting and anomaly detection
+
+Adds eight configurable seeded daily series, 16 point-forecast configurations,
+three conditional variance models, five anomaly/structural-break detectors,
+chronological expanding or rolling backtesting with gaps and selected final
+holdout, diagnostics, Matplotlib/Seaborn/Plotly visualizations, base R
+counterparts and three additional SQL dialects.
+
+- [Time-series guide](time_series/README.md)
+- [Phase V data dictionary](data/synthetic/phase_v/README.md)
+- [SQL dialects](sql/dialects/README.md)
+- [Automated Python/R test workflow](.github/workflows/test.yml)
+- [Phase V ASCII architecture](docs/architecture.md#phase-v-time-series-and-temporal-validation)
+
+```bash
+python -m pip install -c requirements-ci.txt -r requirements-ml.txt -r requirements-unsupervised.txt -r requirements-time-series.txt
+python -m data.generate_phase_v
+python -m time_series.run_suite --include-xgboost
+python -m unittest discover -s tests -v
+Rscript tests/r/test_phase_v.R
+```
+
+Forecast evaluation separates temporal training, development validation, and
+final holdout. Point detection uses current and past observations only;
+structural break detection and STL are explicitly retrospective. All data
+and metrics are synthetic, not estimates of real-world performance. SQL
+translation parity is distinct from native warehouse execution.
