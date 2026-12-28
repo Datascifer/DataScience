@@ -1,9 +1,49 @@
-# DataScience — reusable analysis and visualization templates
+# DataScience
+
+```text
+              y ^
+                |                     .   *
+                |               .  *
+                |          *  .
+                |      . *
+                |  * .
+                +------------------------------------> x
+
+                    D A T A S C I E N C E
+               Explore  /  Visualize  /  Model
+```
+
+**Reusable statistical analysis and visualization templates in Python and R.**
+
+[Interactive architecture (GitDiagram)](https://gitdiagram.com/datascifer/datascience) |
+[Architecture map (ASCII)](docs/architecture.md) |
+[Data dictionary](data/synthetic/README.md) |
+[Quick start](#python-quick-start) |
+[Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
 statistical modeling and machine learning in Python and R. Each example uses
 small, artificial datasets so it can be run offline after installing dependencies.
 The existing legacy files are retained.
+
+## Workflow
+
+```text
+ +--------------+   +---------------+   +--------------------------+
+ | Synthetic CSV|-->| Read / inspect|-->| Explore / fit / evaluate |
+ | or own data  |   | selected data |   | with Python or R         |
+ +--------------+   +---------------+   +------------+-------------+
+                                                     |
+                                                     v
+                                        +-------------------------+
+                                        | PNG / HTML / CSV output |
+                                        +-------------------------+
+```
+
+Open [the full ASCII architecture](docs/architecture.md) for component-level
+paths or [GitDiagram](https://gitdiagram.com/datascifer/datascience) for the
+interactive graph. GitDiagram may cache the default branch's diagram; the
+checked-in text describes the repository at this revision.
 
 ## Choosing a template
 
@@ -32,7 +72,9 @@ a visualization projection, not the space used for fitting the clusters.
 data/
   generate_synthetic.py      # NumPy random generation and pandas CSV export
   preparation.py             # pandas and Polars equivalent workflows
-  synthetic/                 # six ready-to-use synthetic CSV files + data dictionary
+  generate_phase_ii.py       # probability and inference fixtures
+  synthetic/                 # Phase I CSV files + Phase II subfolder
+    phase_ii/                # distribution, joint, inference, diagnostic data
 visualization/
   common.py                  # shared output helpers and command-line runner
   univariate/                # histograms, KDE, ECDF, box plots
@@ -43,7 +85,19 @@ visualization/
 analysis/
   clustering/                # K-means, DBSCAN, agglomerative, PCA
   regression/                # additive vs. interaction-aware regression
+probability/
+  distributions/            # theoretical and empirical PMFs, PDFs and CDFs
+  sampling/                  # CLT, bootstrap and Monte Carlo
+  multivariate/              # joint, marginal and conditional probability
+statistical_analysis/
+  descriptive/               # summary moments and correlations
+  inference/                 # tests, effect sizes, confidence intervals
+  diagnostics/               # Q-Q, P-P, likelihood, AIC and BIC
+  power/                     # prospective sample-size and power analysis
+docs/
+  architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
+  test_phase_ii.py           # probability and inference calculations / plots
   test_templates.py          # reproducibility, numerical checks and plot smoke tests
 requirements.txt
 ```
