@@ -40,7 +40,7 @@ test("Daily matrix supports keyboard inspection and filters", async ({
 });
 test("Mobile layout contains its scroll regions", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 810 });
-  for (const path of ["/", "/matrix.html"]) {
+  for (const path of ["/", "/matrix.html", "/flows.html"]) {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     expect(
@@ -54,3 +54,31 @@ test("Mobile layout contains its scroll regions", async ({ page }) => {
       ).toBeLessThan(24);
   }
 });
+test("Energy flows update both charts", async ({ page }) => {
+  await page.goto("/flows.html");
+  await expect(page.locator("#summary")).toContainText("171,339");
+  await page.locator("#site").selectOption("Harbor");
+  await page.locator("#days").selectOption("7");
+  await expect(page.locator("#summary")).toContainText("15,021");
+  await expect(page.locator("#bars svg")).toBeVisible();
+  await expect(page.locator("#scatter circle")).toHaveCount(7);
+});
+test("Report renders the selected period on the server", async ({ page }) => {
+  await page.goto("http://127.0.0.1:3008");
+  await expect(page.locator("main")).toContainText("171,339 kWh");
+  await page.getByText("7 days", { exact: true }).click();
+  await expect(page.locator("main")).toContainText("over 7 days");
+});
+for (const [framework, port] of [
+  ["Dash", 8050],
+  ["Shiny", 8009],
+]) {
+  test(framework + " recomputes daily generation", async ({ page }) => {
+    await page.goto("http://127.0.0.1:" + port);
+    await expect(page.locator("#total")).toContainText("171,339", {
+      timeout: 15000,
+    });
+    await page.locator("#days input").first().check();
+    await expect(page.locator("#total")).toContainText("40,022");
+  });
+}

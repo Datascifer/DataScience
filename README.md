@@ -15,9 +15,9 @@
 
 **Phases I–XX · Python and R templates for data science and applied research**
 
-[Dashboard templates · Streamlit, React and D3](dashboards/README.md)
+[Dashboard templates · Python, R, JavaScript and TypeScript](dashboards/README.md)
 
-[Visualization galleries](docs/gallery/README.md) | [Benchmarks and CUDA validation](benchmarks/README.md) | [v1.1.0](https://github.com/Datascifer/DataScience/releases/tag/v1.1.0)
+[Visualization galleries](docs/gallery/README.md) | [Benchmarks and CUDA validation](benchmarks/README.md) | [v1.2.0](https://github.com/Datascifer/DataScience/releases/tag/v1.2.0)
 
 [Versioned guide and visualization index](docs/release-guide.md) |
 [Release notes](RELEASE.md) |

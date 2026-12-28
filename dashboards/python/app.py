@@ -1,10 +1,9 @@
 """Current • a small solar portfolio with period-over-period comparisons."""
 
-from pathlib import Path
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from ledger import data as df
 
 st.set_page_config(page_title="Current | Solar analytics", page_icon="☀️", layout="wide")
 colors = ["#07877e", "#7670db", "#f3b454", "#65cbb4"]
@@ -14,9 +13,6 @@ labels = {
     "exported": "Grid export",
     "cents": "Energy value",
 }
-df = pd.read_csv(
-    Path(__file__).resolve().parents[1] / "solar.csv", parse_dates=["date"]
-)
 st.caption("CURRENT   /   SYNTHETIC SOLAR PORTFOLIO")
 st.title("Solar overview")
 a, b, c = st.columns([2, 2, 3])

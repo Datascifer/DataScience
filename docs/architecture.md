@@ -544,18 +544,22 @@ flowchart TD
 
 [Validation jobs](../.github/workflows/labs.yml) · [CUDA dispatch](../.github/workflows/cuda.yml) · [Publication](../.github/workflows/release.yml)
 
-## Dashboard templates
+## v1.2.0 dashboard templates
 
-The [dashboard guide](../dashboards/README.md) covers three interfaces. Both browser pages share the same JavaScript calculations. Streamlit reads the ledger directly with pandas. The [dashboard workflow](../.github/workflows/dashboards.yml) checks each runtime and builds the static assets.
+The [dashboard guide](../dashboards/README.md) maps the eight entry points. The [dashboard workflow](../.github/workflows/dashboards.yml) checks calculations, browser interactions, R reactivity and both web builds. The static release archive includes only the Vite pages.
 
 ```mermaid
 flowchart TD
   G[Seeded solar generator] --> C[Daily site ledger]
   C --> P[pandas]
   C --> J[JavaScript metrics]
-  P --> S[Streamlit and Plotly]
-  J --> R[React and TypeScript overview]
-  J --> D[D3 calendar matrix]
-  R --> V[Vite static bundle]
-  D --> V
+  C --> R[R Shiny]
+  P --> S[Streamlit]
+  P --> D[Dash]
+  P --> Y[Python Shiny]
+  J --> N[Next.js server report]
+  J --> V[Vite static bundle]
+  V --> O[React overview]
+  V --> M[D3 matrix]
+  V --> F[Observable Plot and ECharts]
 ```

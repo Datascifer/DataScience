@@ -1,18 +1,23 @@
-# Current · Solar dashboards
+# Current · Dashboard starters
 
-Three starter interfaces share a seeded, synthetic ledger of four solar sites, 180 days and 720 rows. No API keys or database are required. The static browser bundle embeds the CSV at build time. Only use data that every viewer may read.
+Eight templates share [720 synthetic daily records](solar.csv) across four solar sites. Start with the static overview for a shareable example, Streamlit for Python analysis or Next.js when the underlying ledger needs to stay on the server.
 
-| Template | Start here | What to reuse |
+| Template | Example | Preview |
 |---|---|---|
-| React + TypeScript | [Overview](web/main.tsx) | Metric cards, comparison trends, site mix, accessible table and CSV export |
-| D3 + JavaScript | [Daily matrix](web/matrix.js) | Calendar heatmap, keyboard inspection and ranked site contributions |
-| Streamlit + Plotly | [Python dashboard](python/app.py) | pandas aggregation, native controls, interactive charts and CSV download |
+| [React + TypeScript](web/main.tsx) | Compare current and previous periods, filter sites and export CSV | [Overview](previews/overview.png) |
+| [D3 + JavaScript](web/matrix.js) | Inspect individual days by keyboard or pointer | [Daily matrix](previews/matrix.png) |
+| [Apache ECharts + Observable Plot](web/flows.js) | Compare stacked energy flows with a daily scatterplot | [Flows](previews/flows.png) |
+| [Next.js + Tailwind CSS](web/portal/app/page.tsx) | Read the ledger on the server and rank sites by value | [Report](previews/report.png) |
+| [Streamlit + Plotly](python/app.py) | Explore trends, site mix and detailed records | [Overview](previews/streamlit.png) |
+| [Dash](python/dispatch.py) | Update a stacked chart and self-consumption rate with one callback | [Energy flows](previews/dash.png) |
+| [Shiny for Python](python/shiny_app.py) | Filter and sort export records | [Explorer](previews/shiny.png) |
+| [Shiny for R](r/app.R) | Compare generation with consumption and download daily totals | [Server tests](r/test.R) |
 
-![React portfolio overview](previews/overview.png)
+![Portfolio report](previews/report.png)
 
-## Run the web templates
+## Run one example
 
-Use Node 24. From the repository root run the following commands.
+Start each block at the repository root. Use Node 24, a clean Python 3.12 environment or R with shiny installed. Use the URL printed by your server.
 
 ```sh
 cd dashboards/web
@@ -20,29 +25,31 @@ npm ci
 npm run dev
 ```
 
-Open the printed URL. Select a card to change the chart, choose 7, 30 or 90 days and use **Export CSV** to save the filtered site records. Open **Daily matrix** to inspect the last 180 days. It has its own filters and exports the selected sites for the full matrix period. Use Tab or hover to inspect a date. Small screens scroll horizontally within the plot and table. [Mobile preview](previews/mobile.png).
+Open Overview, Daily matrix or Flows. For the separate Next.js app, run `npm run portal` from the same folder. Keep the ledger in its original location. The report uses a [Card](web/portal/components/card.tsx) adapted from [shadcn/ui](https://ui.shadcn.com/docs/components/card) under its [MIT license](web/portal/components/LICENSE.txt).
 
-![D3 daily heatmap](previews/matrix.png)
-
-Run `npm test`, then `npm run build` for TypeScript checks and the production bundle. Serve the complete dist directory using a static HTTP server. For browser tests run `npx playwright install chromium --only-shell` followed by `npm run browser`. The [workflow](../.github/workflows/dashboards.yml) also provides a dashboard-static build artifact.
-
-## Run the Python template
-
-Use a clean Python 3.12 environment. Run from dashboards so Streamlit reads the local theme.
+For a prebuilt example, extract [dashboard-static.zip](https://github.com/Datascifer/DataScience/releases/download/v1.2.0/dashboard-static.zip), run `python -m http.server 8080 --bind 127.0.0.1` inside the extracted folder and open http://127.0.0.1:8080. The static bundle embeds every row. Use only data that viewers may download.
 
 ```sh
 cd dashboards
 python -m pip install -r python/requirements.txt
-python -m unittest discover -s tests -v
 python -m streamlit run python/app.py
 ```
 
-![Streamlit and Plotly](previews/streamlit.png)
+For Dash use `python python/dispatch.py` from dashboards. For Python Shiny change to dashboards/python and run `shiny run shiny_app.py`.
 
-## Customize the examples
+```sh
+cd dashboards/r
+Rscript -e 'shiny::runApp(".", launch.browser=TRUE)'
+```
 
-- Run `python generate.py --seed 42` inside dashboards to rebuild [solar.csv](solar.csv). Back up custom data first. The [generator](generate.py) overwrites the file. The reference tests assume seed 42.
-- Supply one record per site per calendar day, sorted by ISO date, with a consistent set of sites and at least 180 contiguous days. Use simple alphanumeric site names beginning with a letter. The web parser also accepts spaces, underscores and hyphens. The Python example assumes the supplied schema is trusted.
-- Generation equals consumption plus export in whole kWh. Value in cents equals 18 × consumption plus 7 × export. These are illustrative rates. Value excludes costs, incentives and other tariffs. Change the generator, [shared JavaScript metrics](web/metrics.js), display copy and tests together for another tariff.
-- Trends align consecutive periods by day position. A previous total of zero has no percentage change. Cards round USD to whole dollars. CSV files retain cents. For the default 30 days, expect 171,339 kWh generated and 102,873 kWh used on site.
-- Change the [web styles](web/style.css) and [Streamlit theme](.streamlit/config.toml) independently. For a different domain, replace the metrics, units and labels in both runtimes.
+![Energy flows](previews/flows.png)
+
+## Adapt and test
+
+- Run `python generate.py --seed 42` from dashboards to regenerate the fixture. The [generator](generate.py) overwrites solar.csv. Reference tests assume seed 42.
+- Use one row per site per day, sorted by ISO date, with consistent sites and at least 180 contiguous days. Use names starting with a letter, followed by letters, digits, spaces, underscores or hyphens. Reserve “All sites” for the selector.
+- Generation equals consumption plus export in kWh. Value in cents equals 18 × consumption plus 7 × export. These illustrative rates exclude costs and incentives. Update [web calculations](web/metrics.js), Python and R labels, the generator and tests together when changing tariffs.
+- Trends align consecutive windows by day position. A zero baseline has no percentage change. The portfolio generated 171,339 kWh over the final 30 days. Harbor generated 15,021 kWh over the final seven days.
+- From dashboards run `python -m unittest discover -s tests -v`. From dashboards/r run `Rscript test.R`. From dashboards/web run `npm test`, `npm run build` and `npm run build:portal`. For browser tests activate the Python environment, install Chromium with `npx playwright install chromium --only-shell` and run `npm run browser`. The [workflow](../.github/workflows/dashboards.yml) shows the full sequence.
+
+The examples have no authentication. Add access controls before serving private data. Use a production server for hosted deployments.

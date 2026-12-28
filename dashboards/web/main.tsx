@@ -184,7 +184,7 @@ function App() {
             Overview
           </a>
           <a href="./matrix.html">Daily matrix</a>
-          <a href="#ledger">Data</a>
+          <a href="./flows.html">Flows</a>
           <small>Synthetic data</small>
         </nav>
       </header>
