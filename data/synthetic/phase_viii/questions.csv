@@ -1,0 +1,85 @@
+query,key,answer
+How long to arrive nova013?,nova013-delivery,25 days
+How long to arrive nova010?,nova010-delivery,18 days
+How long to return nova020?,nova020-returns,24 days
+How long to fix nova017?,nova017-repair,4 days
+How long to return nova007?,nova007-returns,17 days
+How long to return nova019?,nova019-returns,9 days
+How long to arrive nova015?,nova015-delivery,9 days
+How long to fix nova015?,nova015-repair,7 days
+How long to arrive nova014?,nova014-delivery,23 days
+How long to fix nova021?,nova021-repair,30 days
+How long to arrive nova001?,nova001-delivery,24 days
+How long to arrive nova017?,nova017-delivery,3 days
+How long to fix nova014?,nova014-repair,11 days
+How long to return nova004?,nova004-returns,18 days
+How long to arrive nova009?,nova009-delivery,23 days
+What does nova002 cost?,,UNKNOWN
+How long to fix nova001?,nova001-repair,8 days
+How long to arrive nova007?,nova007-delivery,8 days
+How long to arrive nova008?,nova008-delivery,1 days
+How long to return nova021?,nova021-returns,4 days
+How long to return nova001?,nova001-returns,9 days
+How long to fix nova005?,nova005-repair,2 days
+How long to return nova008?,nova008-returns,18 days
+How long to arrive nova012?,nova012-delivery,26 days
+What does nova003 cost?,,UNKNOWN
+How long to fix nova008?,nova008-repair,7 days
+How long to fix nova000?,nova000-repair,1 days
+How long to arrive nova006?,nova006-delivery,1 days
+How long to return nova009?,nova009-returns,21 days
+How long to fix nova013?,nova013-repair,6 days
+How long to fix nova011?,nova011-repair,9 days
+How long to arrive nova005?,nova005-delivery,19 days
+How long to fix orion003?,,UNKNOWN
+How long to arrive nova022?,nova022-delivery,13 days
+How long to return nova002?,nova002-returns,5 days
+How long to fix nova023?,nova023-repair,21 days
+How long to return nova010?,nova010-returns,14 days
+What does nova004 cost?,,UNKNOWN
+How long to arrive nova019?,nova019-delivery,20 days
+How long to arrive nova020?,nova020-delivery,2 days
+How long to arrive nova011?,nova011-delivery,15 days
+What does nova000 cost?,,UNKNOWN
+How long to fix nova020?,nova020-repair,15 days
+How long to fix nova007?,nova007-repair,20 days
+How long to arrive nova003?,nova003-delivery,4 days
+How long to arrive nova004?,nova004-delivery,29 days
+How long to fix nova012?,nova012-repair,1 days
+How long to return nova017?,nova017-returns,13 days
+How long to fix nova016?,nova016-repair,4 days
+How long to fix orion005?,,UNKNOWN
+How long to return nova013?,nova013-returns,26 days
+How long to arrive nova002?,nova002-delivery,8 days
+How long to arrive nova021?,nova021-delivery,18 days
+How long to fix nova003?,nova003-repair,24 days
+What does nova001 cost?,,UNKNOWN
+How long to fix orion000?,,UNKNOWN
+How long to return nova005?,nova005-returns,14 days
+How long to fix orion001?,,UNKNOWN
+How long to fix nova018?,nova018-repair,12 days
+How long to return nova015?,nova015-returns,5 days
+How long to arrive nova000?,nova000-delivery,21 days
+How long to fix nova009?,nova009-repair,23 days
+How long to return nova003?,nova003-returns,22 days
+How long to return nova018?,nova018-returns,28 days
+How long to return nova012?,nova012-returns,28 days
+How long to arrive nova023?,nova023-delivery,10 days
+How long to return nova014?,nova014-returns,14 days
+How long to return nova011?,nova011-returns,19 days
+How long to fix nova022?,nova022-repair,18 days
+What does nova005 cost?,,UNKNOWN
+How long to return nova000?,nova000-returns,4 days
+How long to return nova023?,nova023-returns,27 days
+How long to fix nova010?,nova010-repair,8 days
+How long to return nova022?,nova022-returns,3 days
+How long to fix nova019?,nova019-repair,26 days
+How long to arrive nova016?,nova016-delivery,25 days
+How long to return nova016?,nova016-returns,11 days
+How long to fix nova002?,nova002-repair,24 days
+How long to fix orion002?,,UNKNOWN
+How long to arrive nova018?,nova018-delivery,12 days
+How long to fix nova006?,nova006-repair,7 days
+How long to fix orion004?,,UNKNOWN
+How long to return nova006?,nova006-returns,3 days
+How long to fix nova004?,nova004-repair,3 days

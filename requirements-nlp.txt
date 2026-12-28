@@ -1,0 +1,9 @@
+# Select the appropriate torch wheel first.
+torch>=2.6,<3
+transformers==4.57.3
+gensim==4.4.0
+sqlite-vec==0.1.9
+numpy>=2,<2.4
+scipy>=1.14,<1.17
+scikit-learn>=1.6,<1.9
+matplotlib>=3.9,<3.11

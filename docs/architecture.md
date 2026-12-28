@@ -414,3 +414,39 @@ flowchart LR
   B --> J[Grad-CAM]
   I --> J
 ```
+
+## Phase VIII | [NLP and retrieval](../nlp/)
+
+```text
+                           corpus.py
+                       /       |       \
+               embeddings   language    retrieval
+               /   |   \     /    \      /      \
+            SGNS GloVe FT  BERT   GPT  SQLite  product ID
+                            |      |       \     /
+                           LoRA   MoE     reranking
+                                             |
+                                  extract or local Ollama
+                                             |
+                                 check duration + citation
+                                             |
+                                  results.csv --> check.R
+```
+
+[GitDiagram](https://gitdiagram.com/Datascifer/DataScience) follows the default branch. This branch map includes the draft changes.
+
+```mermaid
+flowchart LR
+    Q[Question] --> I{Single known intent and product code?}
+    I -->|No| U[Abstain]
+    I -->|Yes| V[Cosine top ten]
+    I -->|Yes| P[Product lookup]
+    V --> R[Merge and rerank]
+    P --> R
+    R --> M{Product and topic match?}
+    M -->|No| U
+    M -->|Yes| E[Extract or generate duration]
+    E --> C{Exact evidence match?}
+    C -->|Yes| A[Answer and source key]
+    C -->|No| U
+```
