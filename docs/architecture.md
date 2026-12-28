@@ -495,3 +495,35 @@ seed -> Pandera -> Polars -> Parquet -> DuckDB -> split
                   held out -> ROC + scatter -> R checks
                           -> Dask drift -> MLflow + manifest
 ```
+
+## XI–XX | [Research runner](../research/)
+
+```text
+                         seed + output directory
+                                   |
+     +-----------------------------+---------------------------+
+     |                             |                           |
+ XI  scientific solvers      XIV graph models            XVII agents
+ XII group ROC + audit       XV  flow + diffusion        XVIII portfolios
+ XIII segmentation           XVI latent dynamics         XIX transport
+     |                             |                           |
+     +----------------------- XX paired study -----------------+
+                                   |
+                scatter CSV + PNG + HTML + report + manifest
+                                   |
+                        Python checks + R replay
+```
+
+[Interactive GitDiagram](https://gitdiagram.com/Datascifer/DataScience) may lag draft branches. The map above groups independent modules. Phase XX compares its own independent samples.
+
+```mermaid
+flowchart LR
+    A[Seed] --> B[Research modules]
+    B --> C[Phase metrics and tensors]
+    B --> D[Scatter coordinates]
+    D --> E[PNG and interactive HTML]
+    D --> F[R validation]
+    C --> G[Report and manifest]
+    E --> G
+    G --> H[Python integrity checks]
+```

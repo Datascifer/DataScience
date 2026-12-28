@@ -361,3 +361,7 @@ Compare tabular, neural and offline policies against an exact routing solution. 
 ## Phase X | [Local MLOps and data engineering](platform_lab/)
 
 Run the synthetic pipeline, compare ROC curves and scatterplots, and serve a verified ONNX model locally.
+
+## Phases XI–XX | [Research labs](research/)
+
+Scientific ML, governance, computer vision, graph learning, generative models, world models, agents, quantitative finance, mathematics and reproducible studies. The [runner](research/run.py) generates offline plots, interactive scatterplots, per-phase datasets, model diagnostics and a paired benchmark report.
