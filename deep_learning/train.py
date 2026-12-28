@@ -1,16 +1,19 @@
 """Validation selection, best checkpoint restore and single held-out comparison."""
 
+import argparse
+import sqlite3
 from pathlib import Path
-import argparse, sqlite3
+
 import numpy as np
 import torch as t
-from torch.utils.data import DataLoader, TensorDataset
-from torch.nn import functional as F
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from torch.nn import functional as F
+from torch.utils.data import DataLoader, TensorDataset
+
 from .data import fixtures
-from .models import dense
 from .lab import update
+from .models import dense
 
 
 def split(seed):
@@ -48,14 +51,14 @@ def fit(data, seed, epochs, lr, device, checkpoint, patience=5):
         if val < best:
             best, last = val, epoch
             t.save(
-                dict(
-                    model=model.state_dict(),
-                    optimizer=opt.state_dict(),
-                    scheduler=scheduler.state_dict(),
-                    epoch=epoch,
-                    seed=seed,
-                    lr=lr,
-                ),
+                {
+                    "model": model.state_dict(),
+                    "optimizer": opt.state_dict(),
+                    "scheduler": scheduler.state_dict(),
+                    "epoch": epoch,
+                    "seed": seed,
+                    "lr": lr,
+                },
                 checkpoint,
             )
         elif epoch - last >= patience:
@@ -96,15 +99,15 @@ def run(seed=42, epochs=20, trials=0, track=False, out="outputs/vii"):
         )
         lr = study.best_params["lr"]
     model, best, history = fit(data, seed, epochs, lr, device, out / "best.pt")
-    x, y, tr, va, te = data
+    x, y, tr, _va, te = data
     with t.no_grad():
         prob = model(x[te]).softmax(1)[:, 1].numpy()
     baseline = LogisticRegression().fit(x[tr], y[tr]).score(x[te], y[te])
-    metrics = dict(
-        validation_loss=best,
-        accuracy=float(((prob >= 0.5) == y[te].numpy()).mean()),
-        logistic=float(baseline),
-    )
+    metrics = {
+        "validation_loss": best,
+        "accuracy": float(((prob >= 0.5) == y[te].numpy()).mean()),
+        "logistic": float(baseline),
+    }
     with sqlite3.connect(out / "runs.db") as db:
         db.execute(
             "CREATE TABLE IF NOT EXISTS runs(seed INTEGER, lr REAL, validation_loss REAL, accuracy REAL, logistic REAL)"
@@ -115,7 +118,9 @@ def run(seed=42, epochs=20, trials=0, track=False, out="outputs/vii"):
 
         mlflow.set_tracking_uri("sqlite:///" + str((out / "tracking.db").resolve()))
         with mlflow.start_run():
-            mlflow.log_params(dict(seed=seed, lr=lr, epochs=epochs, device=device))
+            mlflow.log_params(
+                {"seed": seed, "lr": lr, "epochs": epochs, "device": device}
+            )
             mlflow.log_metrics(metrics)
     print(metrics)
     return model, data, history, prob

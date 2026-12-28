@@ -1,23 +1,23 @@
-import torch as t
-import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.metrics import (
-    ConfusionMatrixDisplay,
-    RocCurveDisplay,
-    PrecisionRecallDisplay,
-)
+import torch as t
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    PrecisionRecallDisplay,
+    RocCurveDisplay,
+)
+from torch.nn import functional as F
 from umap import UMAP
-from .models import Vision
-from .train import run
+
 from .data import fixtures
 from .lab import update
-from torch.nn import functional as F
+from .models import Vision
+from .train import run
 
 
 def plots():
-    model, (x, y, tr, va, te), history, p = run()
+    model, (x, y, tr, va, te), history, p = run(out="outputs/vii/plot_fit")
     fig, axes = plt.subplots(3, 3, figsize=(13, 11), layout="constrained")
     ax = axes.ravel()
     ax[0].plot(history)

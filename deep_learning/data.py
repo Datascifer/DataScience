@@ -1,8 +1,9 @@
 """Seeded, in-memory tensor fixtures."""
 
-import torch as t
-from pathlib import Path
 import argparse
+from pathlib import Path
+
+import torch as t
 
 
 def fixtures(seed=42, n=128, noise=0.15, width=8, steps=16, size=16, imbalance=0.0):
@@ -35,21 +36,21 @@ def fixtures(seed=42, n=128, noise=0.15, width=8, steps=16, size=16, imbalance=0
     edges = edges | edges.T
     nodes = rand(n, width) + group[:, None] * 0.4
     time = t.linspace(0, 1, n)[:, None]
-    return dict(
-        x=x,
-        y=labels,
-        images=images,
-        classes=classes,
-        sequence=seq,
-        anomaly=anomaly,
-        tokens=tokens,
-        text_label=(tokens == 3).any(1).long(),
-        nodes=nodes,
-        edges=edges,
-        group=group,
-        time=time,
-        solution=t.exp(-time),
-    )
+    return {
+        "x": x,
+        "y": labels,
+        "images": images,
+        "classes": classes,
+        "sequence": seq,
+        "anomaly": anomaly,
+        "tokens": tokens,
+        "text_label": (tokens == 3).any(1).long(),
+        "nodes": nodes,
+        "edges": edges,
+        "group": group,
+        "time": time,
+        "solution": t.exp(-time),
+    }
 
 
 if __name__ == "__main__":

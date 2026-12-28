@@ -28,7 +28,7 @@ sqlite3 outputs/vii/runs.db < deep_learning/compare.sql
 
 The 29 lab rows are small architectural exercises. They use one update per objective except three JEPA updates. The diffusion example trains a denoising objective only. The compact variants omit full published depths and pretrained weights. Compare parameter counts in models.csv. Single-step timings include optimizer setup and warmup. Losses use different units. Attention and saliency maps describe model behavior and cannot establish causality.
 
-Only train automatically selects CUDA. The validation criterion is cross entropy. The test set is outside Optuna. Keep it separate when extending the templates. Each invocation overwrites best.pt, while runs.db accumulates results. Use separate output directories for independent studies. The checkpoint contains optimizer, scheduler and model state, without the loader RNG state needed for exact replay. The --track option uses a local MLflow SQLite database. The plots command runs a new default fit and overwrites best.pt.
+Only train automatically selects CUDA. The validation criterion is cross entropy. The test set is outside Optuna. Keep it separate when extending the templates. Each train invocation overwrites best.pt, while runs.db accumulates results. Use separate output directories for independent studies. The checkpoint contains optimizer, scheduler and model state, without the loader RNG state needed for exact replay. The --track option uses a local MLflow SQLite database. The plots command keeps its default fit separate under plot_fit.
 
 ## Alternative framework smoke tests
 

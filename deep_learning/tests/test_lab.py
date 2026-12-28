@@ -1,12 +1,15 @@
-import unittest
-import tempfile
 import sqlite3
+import tempfile
+import unittest
+
 import numpy as np
 import torch as t
+
 from deep_learning.data import fixtures
-from deep_learning.models import Language, Sequence, Graph
 from deep_learning.lab import run
-from deep_learning.train import split, run as train
+from deep_learning.models import Graph, Language, Sequence
+from deep_learning.train import run as train
+from deep_learning.train import split
 
 
 class NeuralTests(unittest.TestCase):
@@ -48,7 +51,7 @@ class NeuralTests(unittest.TestCase):
         _, _, tr, va, te = split(42)
         self.assertEqual(len(set(tr) | set(va) | set(te)), 512)
         with tempfile.TemporaryDirectory() as path:
-            m, data, history, p = train(out=path, epochs=3)
+            _m, _data, history, p = train(out=path, epochs=3)
             self.assertTrue(np.isfinite(p).all())
             with sqlite3.connect(path + "/runs.db") as db:
                 self.assertAlmostEqual(

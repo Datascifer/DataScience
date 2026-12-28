@@ -1,6 +1,7 @@
 """One regression update in isolated alternative frameworks."""
 
 import sys
+
 import numpy as np
 
 
@@ -23,8 +24,8 @@ def step(name):
         loss = model.train_on_batch(x, y)
         after = model(x).numpy()
     elif name == "flax":
-        import jax
         import flax.linen as nn
+        import jax
         import optax
 
         model = nn.Sequential([nn.Dense(16), nn.tanh, nn.Dense(1)])

@@ -3,12 +3,14 @@
 from copy import deepcopy
 from pathlib import Path
 from time import perf_counter
+
 import pandas as pd
 import torch as t
 from torch import nn
 from torch.nn import functional as F
-from .models import Vision, Sequence, Graph, Language, dense
+
 from .data import fixtures
+from .models import Graph, Language, Sequence, Vision, dense
 
 
 def update(model, loss, opt=None):
@@ -31,12 +33,12 @@ def run(seed=42, n=64):
 
     def record(name, m, start, value):
         rows.append(
-            dict(
-                model=name,
-                loss=value,
-                parameters=sum(p.numel() for p in m.parameters()),
-                seconds=perf_counter() - start,
-            )
+            {
+                "model": name,
+                "loss": value,
+                "parameters": sum(p.numel() for p in m.parameters()),
+                "seconds": perf_counter() - start,
+            }
         )
 
     def fit(name, m, objective):
@@ -51,12 +53,19 @@ def run(seed=42, n=64):
     )
     record("perceptron", linear, start, loss)
     fit("mlp", dense(8, 2), lambda m: F.cross_entropy(m(x), y))
-    for k in (
-        "cnn vgg resnet efficientnet vit cnn_lstm cnn_transformer cnn_attention".split()
-    ):
+    for k in [
+        "cnn",
+        "vgg",
+        "resnet",
+        "efficientnet",
+        "vit",
+        "cnn_lstm",
+        "cnn_transformer",
+        "cnn_attention",
+    ]:
         fit(k, Vision(k), lambda m: F.cross_entropy(m(d["images"]), d["classes"]))
     seq = d["sequence"]
-    for k in "rnn lstm gru tcn".split():
+    for k in ["rnn", "lstm", "gru", "tcn"]:
         fit(k, Sequence(k), lambda m: F.mse_loss(m(seq[:, :-1]), seq[:, 1:]))
     tokens = d["tokens"]
     for k in ["attention", "encoder"]:
@@ -118,7 +127,7 @@ def run(seed=42, n=64):
         gen, disc = dense(4 + c.size(1), 8), dense(8 + c.size(1), 1)
         fake = gen(t.cat([t.randn(n, 4), c], 1))
 
-        def score(z):
+        def score(z, disc=disc, c=c):
             return disc(t.cat([z, c], 1))
 
         update(disc, (F.softplus(-score(x)) + F.softplus(score(fake.detach()))).mean())

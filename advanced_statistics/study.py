@@ -2,13 +2,14 @@
 
 import argparse
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from scipy.special import expit
 from scipy.stats import ttest_ind
-from sklearn.model_selection import KFold
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import KFold
 from statsmodels.duration.survfunc import SurvfuncRight
 from statsmodels.sandbox.regression.gmm import IV2SLS
 from statsmodels.stats.power import TTestIndPower
@@ -28,22 +29,22 @@ def generate(n=1200, seed=42, effect=2.0):
     event = rng.exponential(np.exp(-0.5 * x))
     censor = rng.exponential(2, n)
     return pd.DataFrame(
-        dict(
-            x=x,
-            group_id=group,
-            treated=a,
-            outcome=effect * a + x + np.sin(x) + eps,
-            arm=b,
-            response=effect * b + eps,
-            instrument=z,
-            dose=dose,
-            iv_y=effect * dose + u + err,
-            baseline=before,
-            followup=before + 1 + effect * a + eps,
-            duration=np.minimum(event, censor),
-            observed=(event <= censor).astype(int),
-            repeated=effect * x + intercept + eps,
-        )
+        {
+            "x": x,
+            "group_id": group,
+            "treated": a,
+            "outcome": effect * a + x + np.sin(x) + eps,
+            "arm": b,
+            "response": effect * b + eps,
+            "instrument": z,
+            "dose": dose,
+            "iv_y": effect * dose + u + err,
+            "baseline": before,
+            "followup": before + 1 + effect * a + eps,
+            "duration": np.minimum(event, censor),
+            "observed": (event <= censor).astype(int),
+            "repeated": effect * x + intercept + eps,
+        }
     )
 
 
@@ -75,16 +76,16 @@ def analyze(d, seed=42):
         smoother=sm.gam.BSplines(X, df=[8], degree=[3]),
         alpha=0.1,
     ).fit()
-    return dict(
-        ipw=np.mean(a * y / propensity - (1 - a) * y / (1 - propensity)),
-        dml=v @ w / (v @ v),
-        did=delta[a == 1].mean() - delta[a == 0].mean(),
-        iv=iv.params["dose"],
-        mixed=mixed.params["x"],
-        cox_log_hr=cox.params[0],
-        gam=gam.params[1],
-        randomized=d.response[d.arm == 1].mean() - d.response[d.arm == 0].mean(),
-    )
+    return {
+        "ipw": np.mean(a * y / propensity - (1 - a) * y / (1 - propensity)),
+        "dml": v @ w / (v @ v),
+        "did": delta[a == 1].mean() - delta[a == 0].mean(),
+        "iv": iv.params["dose"],
+        "mixed": mixed.params["x"],
+        "cox_log_hr": cox.params[0],
+        "gam": gam.params[1],
+        "randomized": d.response[d.arm == 1].mean() - d.response[d.arm == 0].mean(),
+    }
 
 
 def experiment(seed=42, reps=1000):

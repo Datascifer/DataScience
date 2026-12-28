@@ -1,10 +1,12 @@
 """Hierarchical random intercept model. Short chains only exercise the code path."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
+
+import arviz as az
 import numpy as np
 import pymc as pm
-import arviz as az
+
 from .study import generate
 
 
