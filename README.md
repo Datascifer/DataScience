@@ -1,0 +1,145 @@
+# DataScience — reusable analysis and visualization templates
+
+A growing reference library for exploratory data analysis (EDA), visualization,
+statistical modeling and machine learning in Python and R. Each example uses
+small, artificial datasets so it can be run offline after installing dependencies.
+The existing legacy files are retained.
+
+## Choosing a template
+
+A **variable** is a measured quantity. In supervised modeling a **predictor**
+(feature) is an input and a **response** (target) is the outcome. A constraint
+normally denotes a restriction in an optimization problem, not an axis.
+
+| Scenario | Variables | Question | Templates |
+|---|---|---|---|
+| Univariate | One at a time | What does each distribution look like? | [univariate](visualization/univariate/) |
+| Bivariate (2D) | x, y | Linear, nonlinear, negative or no systematic relationship? | [bivariate](visualization/bivariate/) |
+| Trivariate (3 variables) | x, z → y | How does the response vary jointly with two predictors? | [three_variables](visualization/three_variables/) |
+| Four-variable (4D) | x, z, w → y | How does the response change in a multivariable feature space? | [four_variables](visualization/four_variables/) |
+| Clustering | x, z, w, v | Are there groups without using outcome labels? | [clustering](analysis/clustering/) |
+| Regression | Two or three predictors → y | Do interactions improve held-out prediction? | [regression](analysis/regression/) |
+| Data preparation | Numeric and categorical | Clean, transform, join and aggregate in pandas or Polars | [preparation](data/preparation.py) |
+
+A four-dimensional dataset cannot be displayed as four independent axes on
+ordinary screens; the examples use 3D position plus color, 2D position plus
+color and size, and pairwise scatter matrices. PCA in the clustering example is
+a visualization projection, not the space used for fitting the clusters.
+
+## Repository map
+
+```text
+data/
+  generate_synthetic.py      # NumPy random generation and pandas CSV export
+  preparation.py             # pandas and Polars equivalent workflows
+  synthetic/                 # six ready-to-use synthetic CSV files + data dictionary
+visualization/
+  common.py                  # shared output helpers and command-line runner
+  univariate/                # histograms, KDE, ECDF, box plots
+  bivariate/                 # scatter, regression overlays, joint density
+  three_variables/           # conditioned scatter, surface, 3D scatter, pair plot
+  four_variables/            # four-variable encodings, correlation, scatter matrix
+  r_helpers.R                # shared R data loading and plot export
+analysis/
+  clustering/                # K-means, DBSCAN, agglomerative, PCA
+  regression/                # additive vs. interaction-aware regression
+tests/
+  test_templates.py          # reproducibility, numerical checks and plot smoke tests
+requirements.txt
+```
+
+Every visualization scenario and clustering folder contains a
+`python_templates.py` and `r_templates.R`. Python explicitly exposes separate
+Matplotlib, Seaborn and Plotly functions. R uses ggplot2 and base R graphics.
+
+## Python quick start
+
+Use Python 3.10+ (tested locally with 3.12), and run all commands from the
+repository root. Install dependencies in a virtual environment.
+
+```bash
+git clone https://github.com/Datascifer/DataScience.git
+cd DataScience
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m data.generate_synthetic  # optional: six CSV files already included
+```
+
+Run the examples:
+
+```bash
+python -m visualization.univariate.python_templates
+python -m visualization.bivariate.python_templates
+python -m visualization.three_variables.python_templates
+python -m visualization.four_variables.python_templates
+python -m analysis.clustering.python_templates
+python -m analysis.regression.python_templates --scenario three_variables
+python -m analysis.regression.python_templates --scenario four_variables
+python -m data.preparation
+```
+
+Choose only one visualization backend or output destination:
+
+```bash
+python -m visualization.four_variables.python_templates --backend plotly
+python -m visualization.bivariate.python_templates --backend seaborn --output-dir outputs/custom
+python -m data.preparation --backend polars
+python -m data.generate_synthetic --seed 123 --n 1000 --output-dir outputs/custom_data
+python -m visualization.bivariate.python_templates --input outputs/custom_data/bivariate.csv
+```
+
+The default backend is `all`. Matplotlib and Seaborn save PNGs;
+Plotly saves standalone interactive HTML with embedded JavaScript. Open the
+HTML in a browser to rotate 3D plots or inspect points. Outputs are generated in
+`outputs/`, which is ignored by Git.
+
+## R quick start
+
+Install R and install ggplot2 once in an R session:
+
+```r
+install.packages("ggplot2")
+```
+
+From a terminal in the repository root:
+
+```bash
+Rscript visualization/univariate/r_templates.R
+Rscript visualization/bivariate/r_templates.R
+Rscript visualization/three_variables/r_templates.R
+Rscript visualization/four_variables/r_templates.R
+Rscript analysis/clustering/r_templates.R
+```
+
+R charts are written under `outputs/r/`. Set environment variable
+`DS_OUTPUT_DIR` to a different destination if desired.
+
+## Reuse with real data
+
+1. Start with [the data dictionary](data/synthetic/README.md).
+2. Replace the CSV via `--input` (Python visualization and clustering) or edit
+   the dataset path (R). Regression also accepts `--input`. Map column names to your schema.
+3. Audit missingness, transformations, units, scaling and outliers before modeling.
+4. In supervised tasks, fit preprocessing on training data only; do not use
+   test outcomes or synthetic ground truth as model features.
+5. For clustering, choose algorithms and parameters based on data structure;
+   evaluate stability and use domain knowledge. Cluster indices are arbitrary.
+   Compare non-noise silhouette together with the number of noise points.
+6. Examine nonlinearities and interactions: Pearson correlation alone can miss
+   nonlinear relationships, and visual association does not establish causation.
+
+For regression, use the held-out test set rather than the fitted surface plot
+to assess predictive quality. The surface itself is an exploratory fit of all
+points, not a claim of generalization. All datasets and metrics here are
+illustrative, not observations from a real population.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests check data generation, pandas/Polars equivalence, clustering label
+exclusion, held-out regression and output creation by all Python plotting
+backends. Tests produce plots in temporary directories.
