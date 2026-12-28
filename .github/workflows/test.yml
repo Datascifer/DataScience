@@ -150,3 +150,23 @@ jobs:
       - run: python -m nlp.run
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - run: Rscript nlp/check.R
+  reinforcement-learning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-rl.txt
+      - run: python -m unittest discover -s reinforcement_learning/tests -v
+      - run: python -m reinforcement_learning.run --track
+      - run: diff data/synthetic/phase_ix/courier_seed42.csv outputs/ix/42/offline.csv
+      - run: sqlite3 outputs/ix/runs.db < reinforcement_learning/compare.sql
+      - run: sudo apt-get update && sudo apt-get install -y r-base-core
+      - run: Rscript reinforcement_learning/check.R

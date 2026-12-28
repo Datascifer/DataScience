@@ -353,3 +353,7 @@ Explore 29 compact PyTorch examples, seeded tensor datasets, a complete MLP trai
 ## Phase VIII | [NLP, embeddings and retrieval](nlp/)
 
 Train small offline language models, inspect embedding projections and compare vector search with identifier-aware retrieval on [seeded catalogue questions](data/synthetic/phase_viii/). See the [architecture guide](docs/architecture.md).
+
+## Phase IX | [Reinforcement learning](reinforcement_learning/)
+
+Compare tabular, neural and offline policies against an exact routing solution. Explore continuous control, contextual bandits and simultaneous games with [synthetic trajectories](data/synthetic/phase_ix/) and [architecture diagrams](docs/architecture.md).
