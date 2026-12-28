@@ -143,3 +143,19 @@ python -m unittest discover -s tests -v
 Tests check data generation, pandas/Polars equivalence, clustering label
 exclusion, held-out regression and output creation by all Python plotting
 backends. Tests produce plots in temporary directories.
+
+## Phase II — Probability distributions and statistical inference
+
+Adds SciPy and Statsmodels, four synthetic fixtures and seven Python/R scenario
+folders while retaining all Phase I examples.
+
+- [Probability distributions, sampling, and multivariate probability](probability/README.md)
+- [Descriptive statistics, inference, diagnostics, and power](statistical_analysis/README.md)
+- [Phase II synthetic datasets](data/synthetic/phase_ii/README.md)
+
+Generate fixtures with `python -m data.generate_phase_ii`; run all
+Python regression tests with `python -m unittest discover -s tests -v`.
+Phase II outputs are generated under `outputs/phase_ii/`; R counterparts
+write to `outputs/r/phase_ii/`. Plotting examples include static and offline
+interactive charts. The data are wholly synthetic and all inference examples
+are educational, not empirical findings.
