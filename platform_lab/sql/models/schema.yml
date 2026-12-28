@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: staging
+    tables:
+      - name: observations
+models:
+  - name: features
+    columns:
+      - name: label
+        tests: [not_null]

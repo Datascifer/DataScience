@@ -1,0 +1,4 @@
+name: platform_lab
+version: '1.0'
+profile: platform_lab
+model-paths: ['models']

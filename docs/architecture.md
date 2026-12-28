@@ -486,3 +486,12 @@ flowchart LR
     I[Exact optimal policy] --> G
     G --> J[Seed stability and return plots]
 ```
+
+## X | [Platform](../platform_lab/)
+
+```text
+seed -> Pandera -> Polars -> Parquet -> DuckDB -> split
+                    train -> Optuna -> ONNX -> FastAPI
+                  held out -> ROC + scatter -> R checks
+                          -> Dask drift -> MLflow + manifest
+```

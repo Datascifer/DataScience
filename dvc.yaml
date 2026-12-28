@@ -1,0 +1,9 @@
+stages:
+  platform:
+    cmd: python -m platform_lab.pipeline --out outputs/dvc
+    deps:
+      - platform_lab/pipeline.py
+      - platform_lab/charts.py
+      - requirements-platform.txt
+    outs:
+      - outputs/dvc

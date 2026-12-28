@@ -357,3 +357,7 @@ Train small offline language models, inspect embedding projections and compare v
 ## Phase IX | [Reinforcement learning](reinforcement_learning/)
 
 Compare tabular, neural and offline policies against an exact routing solution. Explore continuous control, contextual bandits and simultaneous games with [synthetic trajectories](data/synthetic/phase_ix/) and [architecture diagrams](docs/architecture.md).
+
+## Phase X | [Local MLOps and data engineering](platform_lab/)
+
+Run the synthetic pipeline, compare ROC curves and scatterplots, and serve a verified ONNX model locally.

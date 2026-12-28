@@ -1,0 +1,9 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+code: ../..
+command: python -m platform_lab.pipeline --out ${{outputs.report}}
+environment: azureml:REPLACE_ENV:1
+compute: azureml:REPLACE_CPU_CLUSTER
+outputs:
+  report:
+    type: uri_folder
