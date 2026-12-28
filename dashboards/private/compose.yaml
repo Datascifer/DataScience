@@ -1,6 +1,6 @@
 # Loopback-only development and CI stack. Use the Dockerfile for production.
 x-app: &app
-  image: current-local:1.3.0
+  image: current-local:1.4.0
   build: .
   environment:
     CURRENT_MODE: local

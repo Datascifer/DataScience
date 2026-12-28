@@ -21,3 +21,16 @@ class Reading(models.Model):
         )
         permissions = (("export_reading", "Download authorized readings"),)
         ordering = ("day", "site__name")
+
+
+class Identity(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    issuer = models.CharField(max_length=512)
+    subject = models.CharField(max_length=255)
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(
+                fields=["issuer", "subject"], name="one_provider_subject"
+            ),
+        )

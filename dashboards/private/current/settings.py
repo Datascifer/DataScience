@@ -6,6 +6,8 @@ from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
+from .policy import hostname, provider
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODE = env.get("CURRENT_MODE", "production")
 if MODE not in {"local", "production"}:
@@ -18,11 +20,11 @@ if len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 12:
     )
 DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+OIDC = provider(env) if PRODUCTION else None
 if PRODUCTION:
-    host = env.get("CURRENT_HOST", "")
-    if not host or "*" in host or host.startswith(".") or "/" in host or ":" in host:
-        raise ImproperlyConfigured("Set CURRENT_HOST to one exact DNS hostname")
-    ALLOWED_HOSTS = [host]
+    ALLOWED_HOSTS = [hostname(env.get("CURRENT_HOST", ""))]
+    SESSION_COOKIE_NAME = "__Host-current"
+    CSRF_COOKIE_NAME = "__Host-csrftoken"
     SECURE_SSL_REDIRECT = True
     SECURE_HSTS_SECONDS = 3600
     if env.get("TRUST_TLS_PROXY") == "1":
@@ -37,15 +39,24 @@ LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = LOGIN_URL
 
+PG_AUTH = env.get("PG_AUTH", "password")
+if PG_AUTH not in ("password", "azure") or (
+    PG_AUTH == "azure" and (not PRODUCTION or env.get("PGPASSWORD"))
+):
+    raise ImproperlyConfigured("Azure requires production mode without PGPASSWORD")
+if PRODUCTION:
+    hostname(env.get("PGHOST", ""))
 if PRODUCTION or env.get("PGHOST"):
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.postgresql",
+            "ENGINE": "current.azure_pg"
+            if PG_AUTH == "azure"
+            else "django.db.backends.postgresql",
             "HOST": env["PGHOST"],
             "PORT": env.get("PGPORT", "5432"),
             "NAME": env["PGDATABASE"],
             "USER": env["PGUSER"],
-            "PASSWORD": env["PGPASSWORD"],
+            "PASSWORD": "" if PG_AUTH == "azure" else env["PGPASSWORD"],
             "OPTIONS": {
                 "connect_timeout": 5,
                 "sslmode": "verify-full" if PRODUCTION else "prefer",
@@ -71,12 +82,14 @@ INSTALLED_APPS = [
     "ledger",
 ]
 MIDDLEWARE = [
+    "current.identity.Headers",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "current.identity.ManagedSession",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
 ]

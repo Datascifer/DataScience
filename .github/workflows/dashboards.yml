@@ -75,6 +75,7 @@ jobs:
           export DJANGO_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(56))')
           python manage.py makemigrations --check --dry-run
           python production_check.py
+          python tls_smoke.py
           python manage.py collectstatic --noinput
           python manage.py test
       - name: Build container, migrate PostgreSQL and test authenticated routes
