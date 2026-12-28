@@ -68,3 +68,22 @@ jobs:
           Rscript statistical_analysis/descriptive/r_templates.R
           Rscript machine_learning/supervised/r_templates.R
           Rscript unsupervised_learning/r_templates.R moons 2
+  inference:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-inference.txt
+      - run: python -m advanced_statistics.study
+      - run: python -m advanced_statistics.adjust
+      - run: |
+          for sampler in nuts hmc metropolis; do
+            python -m advanced_statistics.bayes "$sampler" 50
+          done
+      - run: sudo apt-get update && sudo apt-get install -y r-base r-recommended
+      - run: Rscript advanced_statistics/study.R
