@@ -349,3 +349,7 @@ Run synthetic causal, survival, experimental and hierarchical studies with known
 ## Phase VII | [Deep learning](deep_learning/)
 
 Explore 29 compact PyTorch examples, seeded tensor datasets, a complete MLP training loop, and Keras, Flax and R Torch training checks. See the [GitDiagram guide and ASCII maps](docs/architecture.md).
+
+## Phase VIII | [NLP, embeddings and retrieval](nlp/)
+
+Train small offline language models, inspect embedding projections and compare vector search with identifier-aware retrieval on [seeded catalogue questions](data/synthetic/phase_viii/). See the [architecture guide](docs/architecture.md).

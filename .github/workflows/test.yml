@@ -131,3 +131,22 @@ jobs:
           use-public-rspm: true
       - run: Rscript -e 'install.packages("torch"); torch::install_torch()'
       - run: Rscript deep_learning/torch.R
+  nlp:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONHASHSEED: "42"
+      HF_HUB_OFFLINE: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-nlp.txt
+      - run: python -m unittest discover -s nlp/tests -v
+      - run: python -m nlp.run
+      - run: sudo apt-get update && sudo apt-get install -y r-base-core
+      - run: Rscript nlp/check.R
