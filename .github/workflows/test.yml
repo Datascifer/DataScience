@@ -87,3 +87,47 @@ jobs:
           done
       - run: sudo apt-get update && sudo apt-get install -y r-base r-recommended
       - run: Rscript advanced_statistics/study.R
+  neural:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-neural.txt
+      - run: python -m unittest discover -s deep_learning/tests -v
+      - run: python -m deep_learning.data && python -m deep_learning.lab
+      - run: python -m deep_learning.train --trials 2 --track
+      - run: python -m deep_learning.plots
+      - run: sqlite3 outputs/vii/runs.db < deep_learning/compare.sql
+  alternatives:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: keras
+            packages: tensorflow-cpu
+          - name: flax
+            packages: flax optax jax
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ${{ matrix.packages }}
+      - run: python -m deep_learning.frameworks ${{ matrix.name }}
+  r-torch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages("torch"); torch::install_torch()'
+      - run: Rscript deep_learning/torch.R
