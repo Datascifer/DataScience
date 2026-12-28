@@ -1,9 +1,49 @@
-# DataScience — reusable analysis and visualization templates
+# DataScience
+
+```text
+              y ^
+                |                     .   *
+                |               .  *
+                |          *  .
+                |      . *
+                |  * .
+                +------------------------------------> x
+
+                    D A T A S C I E N C E
+               Explore  /  Visualize  /  Model
+```
+
+**Reusable statistical analysis and visualization templates in Python and R.**
+
+[Interactive architecture (GitDiagram)](https://gitdiagram.com/datascifer/datascience) |
+[Architecture map (ASCII)](docs/architecture.md) |
+[Data dictionary](data/synthetic/README.md) |
+[Quick start](#python-quick-start) |
+[Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
 statistical modeling and machine learning in Python and R. Each example uses
 small, artificial datasets so it can be run offline after installing dependencies.
 The existing legacy files are retained.
+
+## Workflow
+
+```text
+ +--------------+   +---------------+   +--------------------------+
+ | Synthetic CSV|-->| Read / inspect|-->| Explore / fit / evaluate |
+ | or own data  |   | selected data |   | with Python or R         |
+ +--------------+   +---------------+   +------------+-------------+
+                                                     |
+                                                     v
+                                        +-------------------------+
+                                        | PNG / HTML / CSV output |
+                                        +-------------------------+
+```
+
+Open [the full ASCII architecture](docs/architecture.md) for component-level
+paths or [GitDiagram](https://gitdiagram.com/datascifer/datascience) for the
+interactive graph. GitDiagram may cache the default branch's diagram; the
+checked-in text describes the repository at this revision.
 
 ## Choosing a template
 
@@ -43,6 +83,8 @@ visualization/
 analysis/
   clustering/                # K-means, DBSCAN, agglomerative, PCA
   regression/                # additive vs. interaction-aware regression
+docs/
+  architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
   test_templates.py          # reproducibility, numerical checks and plot smoke tests
 requirements.txt
