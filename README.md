@@ -72,7 +72,9 @@ a visualization projection, not the space used for fitting the clusters.
 data/
   generate_synthetic.py      # NumPy random generation and pandas CSV export
   preparation.py             # pandas and Polars equivalent workflows
-  synthetic/                 # six ready-to-use synthetic CSV files + data dictionary
+  generate_phase_ii.py       # probability and inference fixtures
+  synthetic/                 # Phase I CSV files + Phase II subfolder
+    phase_ii/                # distribution, joint, inference, diagnostic data
 visualization/
   common.py                  # shared output helpers and command-line runner
   univariate/                # histograms, KDE, ECDF, box plots
@@ -83,9 +85,19 @@ visualization/
 analysis/
   clustering/                # K-means, DBSCAN, agglomerative, PCA
   regression/                # additive vs. interaction-aware regression
+probability/
+  distributions/            # theoretical and empirical PMFs, PDFs and CDFs
+  sampling/                  # CLT, bootstrap and Monte Carlo
+  multivariate/              # joint, marginal and conditional probability
+statistical_analysis/
+  descriptive/               # summary moments and correlations
+  inference/                 # tests, effect sizes, confidence intervals
+  diagnostics/               # Q-Q, P-P, likelihood, AIC and BIC
+  power/                     # prospective sample-size and power analysis
 docs/
   architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
+  test_phase_ii.py           # probability and inference calculations / plots
   test_templates.py          # reproducibility, numerical checks and plot smoke tests
 requirements.txt
 ```
@@ -185,3 +197,19 @@ python -m unittest discover -s tests -v
 Tests check data generation, pandas/Polars equivalence, clustering label
 exclusion, held-out regression and output creation by all Python plotting
 backends. Tests produce plots in temporary directories.
+
+## Phase II — Probability distributions and statistical inference
+
+Adds SciPy and Statsmodels, four synthetic fixtures and seven Python/R scenario
+folders while retaining all Phase I examples.
+
+- [Probability distributions, sampling, and multivariate probability](probability/README.md)
+- [Descriptive statistics, inference, diagnostics, and power](statistical_analysis/README.md)
+- [Phase II synthetic datasets](data/synthetic/phase_ii/README.md)
+
+Generate fixtures with `python -m data.generate_phase_ii`; run all
+Python regression tests with `python -m unittest discover -s tests -v`.
+Phase II outputs are generated under `outputs/phase_ii/`; R counterparts
+write to `outputs/r/phase_ii/`. Plotting examples include static and offline
+interactive charts. The data are wholly synthetic and all inference examples
+are educational, not empirical findings.

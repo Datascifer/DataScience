@@ -74,3 +74,68 @@ regression analysis compares held-out additive and interaction-aware models.
 
 Do not treat a diagram as evidence of real-world model quality or causal
 relationships. See the code and fixture dictionaries for exact details.
+
+## Phase II: Probability and statistical inference
+
+```text
+                   +-----------------------------+
+                   | data/generate_phase_ii.py   |
+                   | NumPy, fixed-seed scenarios |
+                   +--------------+--------------+
+                                  |
+                                  v
+                   +-----------------------------+
+                   | data/synthetic/phase_ii/    |
+                   | distributions, joint data,  |
+                   | inference, diagnostics      |
+                   +--------------+--------------+
+                                  |
+                     +------------+------------+
+                     |                         |
+                     v                         v
+          +----------------------+    +----------------------------+
+          | probability/         |    | statistical_analysis/      |
+          | -------------------- |    | -------------------------- |
+          | distributions        |    | descriptive                |
+          | sampling             |    | inference                  |
+          | multivariate         |    | diagnostics                |
+          +----------+-----------+    +-------------+--------------+
+                     |                              |
+                     +--------------+---------------+
+                                    |
+                                    v
+                    +-----------------------------+
+                    | SciPy / Statsmodels / R      |
+                    | Matplotlib / Seaborn / Plotly|
+                    | ggplot2 and base R           |
+                    +--------------+--------------+
+                                   |
+     +-----------------------------+------------------------------+
+     |                             |                              |
+     v                             v                              v
+ +---------------+          +--------------+          +------------------+
+ | Probability   |          | Inference    |          | Prospective      |
+ | PMF/PDF/CDF   |          | effects / CI |          | power planning   |
+ | CLT & sampling|          | AIC/BIC, Q-Q |          | no data needed   |
+ +-------+-------+          +------+-------+          +---------+--------+
+         |                         |                            |
+         +-------------------------+----------------------------+
+                                   |
+                                   v
+                      +--------------------------+
+                      | outputs/phase_ii/        |
+                      | outputs/r/phase_ii/      |
+                      +--------------------------+
+
+       tests/test_phase_ii.py verifies calculations and plot creation
+```
+
+The power-planning module has no dependence on a synthetic CSV; the
+other Phase II modules use the appropriate fixture. The statistical routines
+report uncertainty, effects and assumptions rather than treating p-values
+alone as conclusions. Refer to the [Phase II data dictionary](../data/synthetic/phase_ii/README.md),
+[probability guide](../probability/README.md) and
+[statistical analysis guide](../statistical_analysis/README.md).
+
+The interactive GitDiagram link above continues to depict the default
+branch until Phase II is integrated there and its diagram is refreshed.
