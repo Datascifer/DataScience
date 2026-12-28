@@ -226,6 +226,77 @@ are independent entry points. There is no cloud execution.
 | [Explainability](../machine_learning/explainability/run.py) | Permutation, PDP/ICE, SHAP |
 | [Tests](../tests/test_phase_iii.py) | Python numerical and integration checks |
 
-The diagram is maintained on this branch. The external GitDiagram continues
-to depict the default branch until Phase II and III are integrated and the
-interactive graph is regenerated.
+The external GitDiagram depicts the default branch and may be cached.
+Regenerate the interactive graph after integrating any new phase. This local
+ASCII map documents the checked-out branch.
+
+## Phase IV: Advanced unsupervised learning
+
+[Interactive GitDiagram](https://gitdiagram.com/datascifer/datascience) shows
+the default branch. The following checked-in ASCII graph is branch-aware
+documentation; regenerate the interactive view after Phase IV integration.
+
+```text
+ +---------------------------+    +------------------------------+
+ | generate_phase_iv.py      |    | generate_complex.py          |
+ | 10 fixtures / fixed seed  |    | seed / covariance / x1*x2    |
+ | shapes / noise / manifold |    | nonlinear / groups / missing |
+ +-------------+-------------+    +---------------+--------------+
+               |                                  |
+               v                                  +-----------------+
+ +------------------------------+                 |                 |
+ | Numeric input validation     |                 v                 v
+ | x1..xp only; drop metadata   |       +----------------+   +---------------+
+ | median fill / standardize    |       | CSV + JSON     |   | SQLite memory |
+ +--------------+---------------+       | regression data|   | SQL shortcuts |
+                |                       +----------------+   +-------+-------+
+          +-----+---------------------+                              |
+          |                           |                              v
+          v                           v                   +------------------+
+ +------------------------+  +---------------------------+| CSV query outputs|
+ | CLUSTERING (14)        |  | REPRESENTATIONS (11)      |+------------------+
+ | centroid / hierarchy   |  | PCA / SVD / ICA / NMF     |
+ | DBSCAN/HDBSCAN/OPTICS   |  | kernel PCA / random proj  |
+ | mixtures / exemplars   |  | t-SNE / UMAP / graph / MDS |
+ +-----------+------------+  +-----------+---------------+
+             |                           |
+             v                           v
+ +------------------------+  +----------------------------+
+ | clusters / noise       |  | trustworthiness / kNN      |
+ | coverage / silhouette  |  | distance-rank correlation  |
+ | ARI/NMI only post-fit   |  | weights and coordinates    |
+ +-----------+------------+  +------------+---------------+
+             |                            |
+             +--------------+-------------+
+                            |
+                   +--------v----------+
+                   | Visual diagnostics|
+                   | 2D/3D projections |
+                   | PNG / offline HTML|
+                   +--------+----------+
+                            |
+                            v
+                +--------------------------+
+                | outputs/phase_iv/        |
+                | R counterpart: outputs/r|
+                +--------------------------+
+
+   Independent refits -> overlapping subsamples -> stability ARI + coverage
+   Parameter sweeps   -> elbow, density sensitivity, GMM AIC / BIC
+   tests/test_phase_iv.py -> schema, algorithms, metrics, plots, SQL
+```
+
+| Component | Entry point |
+|---|---|
+| Clustering | [unsupervised_learning/clustering/run.py](../unsupervised_learning/clustering/run.py) |
+| Dimensionality reduction | [unsupervised_learning/dimensionality_reduction/run.py](../unsupervised_learning/dimensionality_reduction/run.py) |
+| Stability and sensitivity | [unsupervised_learning/evaluation/stability.py](../unsupervised_learning/evaluation/stability.py) |
+| Synthetic data | [data/synthetic/phase_iv/README.md](../data/synthetic/phase_iv/README.md) |
+| Configurable generator | [data/generate_complex.py](../data/generate_complex.py) |
+| SQL shortcuts | [sql/README.md](../sql/README.md) |
+| Usage and limitations | [unsupervised_learning/README.md](../unsupervised_learning/README.md) |
+
+Reference labels and latent coordinates join only after fitting, for metrics and
+visuals. Clustering fits original standardized inputs rather than the display
+projection; NMF has its own nonnegative-input path. No external data or cloud
+services are used.

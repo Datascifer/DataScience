@@ -20,6 +20,8 @@
 [Data dictionary](data/synthetic/README.md) |
 [Quick start](#python-quick-start) |
 [Classical ML](machine_learning/README.md) |
+[Advanced unsupervised learning](unsupervised_learning/README.md) |
+[SQL shortcuts](sql/README.md) |
 [Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
@@ -75,9 +77,13 @@ data/
   preparation.py             # pandas and Polars equivalent workflows
   generate_phase_ii.py       # probability and inference fixtures
   generate_phase_iii.py      # classical ML fixtures
+  generate_phase_iv.py       # advanced unsupervised fixtures
+  generate_complex.py        # configurable multivariable data generation
   synthetic/                 # Phase I CSV files + Phase II subfolder
     phase_ii/                # distribution, joint, inference, diagnostic data
     phase_iii/               # 11 supervised-learning data scenarios
+    phase_iv/                # 10 unsupervised-learning fixtures
+    complex/                 # parameterized regression recipe and sample
 visualization/
   common.py                  # shared output helpers and command-line runner
   univariate/                # histograms, KDE, ECDF, box plots
@@ -105,15 +111,25 @@ machine_learning/
   evaluation/                # metrics, diagnostic plots, imbalance/calibration
   explainability/            # permutation importance, PDP/ICE, SHAP
   benchmarking/              # model comparison, optional local MLflow
+unsupervised_learning/
+  clustering/                # 14 clustering configurations
+  dimensionality_reduction/  # 11 embeddings
+  evaluation/                # partition metrics, stability, sensitivity
+  visualization/             # static and interactive diagnostics
+sql/
+  shortcuts.sql              # 13 SQL examples
+  run_shortcuts.py           # local SQLite executor
 docs/
   architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
+  test_phase_iv.py           # clustering, embeddings, generator and SQL
   test_phase_iii.py          # supervised ML and pipeline integration
   test_phase_ii.py           # probability and inference calculations / plots
   test_templates.py          # reproducibility, numerical checks and plot smoke tests
 requirements.txt
 requirements-ml.txt
 requirements-tracking.txt
+requirements-unsupervised.txt
 ```
 
 Every visualization scenario and clustering folder contains a
@@ -252,3 +268,33 @@ Optional booster, Optuna, SHAP and imbalance tests require the ML dependencies.
 Model performance on synthetic fixtures is educational, not evidence of
 real-world generalization. R counterparts are provided for numeric classical
 ML comparisons; verify them in an installed R environment.
+
+
+## Phase IV — Advanced unsupervised learning and reusable data/SQL tools
+
+Adds ten synthetic clustering and manifold fixtures, fourteen clustering
+configurations, eleven dimensionality-reduction methods, explicit
+noise-aware metrics, membership diagnostics, stability and parameter sweeps,
+2D/3D plots, and R counterparts.
+
+- [Advanced unsupervised learning guide](unsupervised_learning/README.md)
+- [Phase IV data dictionary](data/synthetic/phase_iv/README.md)
+- [Configurable complex data generator](data/synthetic/complex/README.md)
+- [SQL shortcut scripts](sql/README.md)
+- [Phase IV ASCII architecture](docs/architecture.md#phase-iv-advanced-unsupervised-learning)
+
+```bash
+python -m pip install -r requirements-ml.txt -r requirements-unsupervised.txt
+python -m data.generate_phase_iv
+python -m unsupervised_learning.clustering.run --scenario moons --k 2
+python -m unsupervised_learning.dimensionality_reduction.run --scenario swiss_roll
+python -m unsupervised_learning.evaluation.stability --scenario varying_density
+python -m data.generate_complex --seed 123 --n 400 --features 8 --correlation .75
+python -m sql.run_shortcuts
+python -m unittest discover -s tests -v
+```
+
+Cluster labels and latent coordinates are strictly excluded from fitted inputs.
+Internal scores and embeddings are exploratory, not proof of true populations.
+All generated outputs are ignored by Git; small reference CSVs are included.
+R execution requires an installed R runtime.

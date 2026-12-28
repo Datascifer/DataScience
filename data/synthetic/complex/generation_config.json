@@ -1,0 +1,12 @@
+{
+  "n": 240,
+  "features": 6,
+  "seed": 44,
+  "correlation": 0.6,
+  "interaction": 1.5,
+  "nonlinear": 0.8,
+  "noise": 0.5,
+  "missing_rate": 0.04,
+  "outlier_rate": 0.025,
+  "groups": 20
+}
