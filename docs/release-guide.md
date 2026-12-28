@@ -1,4 +1,6 @@
-# DataScience v1.0.0 | Reproduction and visualization guide
+# DataScience v1.1.0 | Reproduction and visualization guide
+
+[Visualization galleries](gallery/README.md) · [CPU and CUDA benchmark protocol](../benchmarks/README.md)
 
 Start at the repository root on Python 3.12. Use one clean virtual environment per profile. The reference platform is Linux CPU. The [versioned map](architecture.md) covers every phase. [GitDiagram](https://gitdiagram.com/datascifer/datascience) offers a selective live graph.
 

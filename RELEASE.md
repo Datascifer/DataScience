@@ -1,10 +1,10 @@
-# DataScience v1.0.0
+# DataScience v1.1.0
 
-First consolidated release of Phases I–XX. Start with the [release guide](https://github.com/Datascifer/DataScience/blob/v1.0.0/docs/release-guide.md) and [architecture map](https://github.com/Datascifer/DataScience/blob/v1.0.0/docs/architecture.md).
+[Visualization galleries](https://github.com/Datascifer/DataScience/blob/v1.1.0/docs/gallery/README.md) · [Benchmark protocol](https://github.com/Datascifer/DataScience/blob/v1.1.0/benchmarks/README.md) · [Architecture](https://github.com/Datascifer/DataScience/blob/v1.1.0/docs/architecture.md)
 
-- Adds a phase and visualization index, independent environment instructions and checksums for 43 synthetic CSV fixtures.
-- Corrects scale sensitivity in forecast metrics, handles invalid statistical inputs and aligns confidence intervals with group ordering.
-- Preserves vertical ROC segments when averaging curves. Adds tied-score, interval, small-scale and API overflow regression tests.
-- Extends validation across Python and R, including dependency checks, image decoding, offline interactive chart checks and CPU distributed execution.
+- Benchmark three compact neural architectures across three batch sizes in training and inference. The CPU archive includes 900 raw timings, 18 summaries, environment metadata and an R latency chart.
+- Verify timing statistics independently in R and check tied-score ROC calculations against rank-based AUC.
+- Browse eight synthetic visualization previews, including ROC variants, scatterplots, forecasts and segmentation.
+- Add optional CUDA parity and memory checks. No physical GPU result is claimed for this release.
 
-These are educational templates and compact experiments. The workflows exercise selected configurations and synthetic examples. Optional cloud and external service templates are not deployment certifications.
+Download all three data assets alongside SHA256SUMS and run `sha256sum -c SHA256SUMS`. Timings describe one CI runner and are unsuitable as universal performance targets.

@@ -522,3 +522,24 @@ flowchart LR
     E --> G
     G --> H[Python integrity checks]
 ```
+
+## v1.1.0 benchmark and gallery paths
+
+The [gallery](gallery/README.md) contains eight static previews. The [benchmark protocol](../benchmarks/README.md) describes the separate CPU and CUDA paths. This map supplements the live GitDiagram, which can omit workflow files.
+
+```mermaid
+flowchart TD
+    A[Phase VII fixtures and models] --> B[Benchmark runner]
+    B --> C[CPU matrix in pull requests]
+    B --> D[Manual CUDA parity on main]
+    C --> E[R summary verification]
+    D --> F[R device verification]
+    F --> G[CUDA workflow artifact]
+    E --> H[CPU archive and latency chart]
+    I[Gallery previews] --> J[Image validation]
+    J --> K[Release checks]
+    H --> K
+    K --> L[Versioned GitHub release]
+```
+
+[Validation jobs](../.github/workflows/labs.yml) · [CUDA dispatch](../.github/workflows/cuda.yml) · [Publication](../.github/workflows/release.yml)

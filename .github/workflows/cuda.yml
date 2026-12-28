@@ -1,0 +1,30 @@
+name: CUDA parity and performance
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require main and a configured runner
+        env:
+          RUNNER_LABEL: ${{ vars.CUDA_RUNNER }}
+        run: test "$GITHUB_REF" = refs/heads/main && test -n "$RUNNER_LABEL"
+  cuda:
+    needs: preflight
+    runs-on: ${{ vars.CUDA_RUNNER || 'cuda-unconfigured' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: nvidia-smi
+      - run: python -m pip check
+      - run: python -m benchmarks.run --device cuda
+      - run: Rscript benchmarks/check.R outputs/benchmarks/cuda
+      - run: python scripts/check_plots.py outputs/benchmarks/cuda
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuda-benchmark
+          path: outputs/benchmarks/cuda/
+          if-no-files-found: error
