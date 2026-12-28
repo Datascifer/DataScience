@@ -25,9 +25,19 @@ def mean_ci(x, confidence=.95):
     return x.mean()-half_width, x.mean()+half_width
 
 
+def _groups(a, b):
+    groups = tuple(np.asarray(x, dtype=float) for x in (a,b))
+    if any(x.ndim != 1 or x.size < 2 or not np.isfinite(x).all() for x in groups):
+        raise ValueError("Two finite vectors of at least two observations required")
+    if all(np.ptp(x) == 0 for x in groups):
+        raise ValueError("Both samples have zero variance")
+    return groups
+
+
 def welch_ci(a, b, confidence=.95):
     """Welch-Satterthwaite interval for the difference in independent means."""
-    a, b = np.asarray(a), np.asarray(b)
+    if not 0 < confidence < 1: raise ValueError("Invalid confidence")
+    a, b = _groups(a, b)
     diff = a.mean()-b.mean()
     va, vb = a.var(ddof=1)/len(a), b.var(ddof=1)/len(b)
     df = (va+vb)**2/(va**2/(len(a)-1)+vb**2/(len(b)-1))
@@ -37,7 +47,7 @@ def welch_ci(a, b, confidence=.95):
 
 def hedges_g(a, b):
     """Approximate small-sample correction to pooled standardized difference."""
-    a,b = np.asarray(a),np.asarray(b)
+    a,b = _groups(a,b)
     df = len(a)+len(b)-2
     pooled = np.sqrt(((len(a)-1)*a.var(ddof=1)+(len(b)-1)*b.var(ddof=1))/df)
     return (1-3/(4*df-1))*(a.mean()-b.mean())/pooled
@@ -94,7 +104,7 @@ def analyze(df):
 
 def render(df, out):
     fig, axes = plt.subplots(1, 2, figsize=(11, 5))
-    sns.boxplot(data=df, x="group", y="measurement", ax=axes[0])
+    sns.boxplot(data=df, x="group", y="measurement", order=sorted(df.group.unique()), ax=axes[0])
     for i, (_, group) in enumerate(df.groupby("group")):
         x = group.measurement.to_numpy()
         lo,hi = mean_ci(x)

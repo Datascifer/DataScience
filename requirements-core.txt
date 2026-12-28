@@ -1,0 +1,5 @@
+# Python 3.12. Core regression suite for Phases I–VI.
+-c requirements-ci.txt
+-r requirements-ml.txt
+-r requirements-unsupervised.txt
+-r requirements-time-series.txt

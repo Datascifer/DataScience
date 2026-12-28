@@ -1,0 +1,174 @@
+{
+  "data/synthetic/bivariate.csv": {
+    "rows": 240,
+    "sha256": "f7a530a826e604453eebd2da8a3afea5a0cba1b27f65c8c9275a1f504df8271a"
+  },
+  "data/synthetic/clusters.csv": {
+    "rows": 240,
+    "sha256": "f1785948a2d887195e4346239ae7af112d45901cb9ee281a4957dbe89be2b41c"
+  },
+  "data/synthetic/complex/complex_regression.csv": {
+    "rows": 240,
+    "sha256": "854fc2d755634bd224c938b16d4e0decd9a5575526c966c7e3f8a0ff12200e42"
+  },
+  "data/synthetic/distributions.csv": {
+    "rows": 240,
+    "sha256": "42eb8a437dd2fc091499c57ef2f4fe080b8459a2150cad8c6b22b3a1daa4a89c"
+  },
+  "data/synthetic/four_variables.csv": {
+    "rows": 240,
+    "sha256": "edea96fb7c33d29b38fdc05010ab48ce617cb892b4eb9914c7fa057518dd216d"
+  },
+  "data/synthetic/phase_ii/diagnostics.csv": {
+    "rows": 180,
+    "sha256": "7526f8566e062af8cd6bdda8c1142860a1dab47c1ea8be236b85ce94df7cc1c4"
+  },
+  "data/synthetic/phase_ii/distributions.csv": {
+    "rows": 180,
+    "sha256": "f5132ce55a7df6fc8466594df1f492abedf865ec34710befb369e179e53be7b2"
+  },
+  "data/synthetic/phase_ii/inference.csv": {
+    "rows": 180,
+    "sha256": "d48121608c62955019a0393b6ccadc0da10db83044899e01be31e9d3d51b5046"
+  },
+  "data/synthetic/phase_ii/joint_gaussian.csv": {
+    "rows": 180,
+    "sha256": "7bb6f9bd0f776cc3e65e0b1643b7af3ba2d9160f94b2b41dd03ac9541560cf19"
+  },
+  "data/synthetic/phase_iii/count_features.csv": {
+    "rows": 240,
+    "sha256": "fc362b28659044e4cbd6ebff98b133e4d89e3ab990e8192d0c4d8bcf73eb83ad"
+  },
+  "data/synthetic/phase_iii/count_target.csv": {
+    "rows": 240,
+    "sha256": "7576d06ab608cb5f0ed988e5179c79ae78e6d6f6052c8267673f5db81c0c14c3"
+  },
+  "data/synthetic/phase_iii/high_dimensional.csv": {
+    "rows": 240,
+    "sha256": "717cdac9d8c56736748b86fd1dadf1e58551e46e4085683fc3274bf272fb301b"
+  },
+  "data/synthetic/phase_iii/imbalanced.csv": {
+    "rows": 240,
+    "sha256": "b314e64e7b70fd6bf7d4d56fc0d19cd16830410770f87f369f35f3637b1b99fd"
+  },
+  "data/synthetic/phase_iii/linear.csv": {
+    "rows": 240,
+    "sha256": "f207186bd97ab8764ca33884925aa830a6b82aaa915aca00277c449c1695e805"
+  },
+  "data/synthetic/phase_iii/mixed.csv": {
+    "rows": 240,
+    "sha256": "7659e2131649f33489a4f1c57a31506be37a33771e261249538f260cf293889b"
+  },
+  "data/synthetic/phase_iii/multiclass.csv": {
+    "rows": 240,
+    "sha256": "212ed891f9fb965f0a4d20af0c510a7b7e4cd50ae0d18dfc1003c7487d3bdcfa"
+  },
+  "data/synthetic/phase_iii/nonlinear.csv": {
+    "rows": 240,
+    "sha256": "9573fe0bedad9e60de9f4e7ab7242501b0bda401ed1060ad768943dd569fc718"
+  },
+  "data/synthetic/phase_iii/positive_target.csv": {
+    "rows": 240,
+    "sha256": "2e8a575d232fefeeaa88ee8e670eb35e537c79f3d1149a7bc1c6399fd1636d41"
+  },
+  "data/synthetic/phase_iii/regression.csv": {
+    "rows": 240,
+    "sha256": "15534b146a40a759c6bd453b8eb253a7bd52b3a00ed6bc6b3481155869efa431"
+  },
+  "data/synthetic/phase_iii/tweedie_target.csv": {
+    "rows": 240,
+    "sha256": "617034e33fe4169e765b19e53c0412acec053e7c073c825c90c9e1f62b41f023"
+  },
+  "data/synthetic/phase_iv/anisotropic.csv": {
+    "rows": 240,
+    "sha256": "0d0cd98e80d4fab9a16db5d11f1f8442dc5c6f614134b0c60aac4cf1d04bb1bd"
+  },
+  "data/synthetic/phase_iv/background_noise.csv": {
+    "rows": 240,
+    "sha256": "b271a7dbeecefd5fbe0ac7441d1f0f55c1ac26eaf676585add19eb3d61594b2c"
+  },
+  "data/synthetic/phase_iv/circles.csv": {
+    "rows": 240,
+    "sha256": "d5f7473c64ca3051d644431e7801480f86ab3384a39ce597aa0040c1c8c3537c"
+  },
+  "data/synthetic/phase_iv/high_dimensional.csv": {
+    "rows": 240,
+    "sha256": "0be9530382c4619189e1d53d7956118df82f3ad33e87b3203c08d2e5b166040a"
+  },
+  "data/synthetic/phase_iv/moons.csv": {
+    "rows": 240,
+    "sha256": "2e36f3aeed2c5c2aefe626e52c397b8415bea1a536ec098bc2c345d162c8fb5e"
+  },
+  "data/synthetic/phase_iv/nonnegative_counts.csv": {
+    "rows": 240,
+    "sha256": "e2d58de15d210d524b0931c45371d96fe127f2f676e65ec06ce1c5c059d8705e"
+  },
+  "data/synthetic/phase_iv/null.csv": {
+    "rows": 240,
+    "sha256": "d951efd5d33b20289b76191c29b614cd6d5cdbf4e19839a8b2bab2c9cdb50a38"
+  },
+  "data/synthetic/phase_iv/spherical.csv": {
+    "rows": 240,
+    "sha256": "2a803d9ac83058488c40f1ea70edf48bceede8b9941ddc0ff31f59027dd20406"
+  },
+  "data/synthetic/phase_iv/swiss_roll.csv": {
+    "rows": 240,
+    "sha256": "963f59ae95f24011c124a4a931529fb08a55e280ecc4d66e54e659e5206f8e77"
+  },
+  "data/synthetic/phase_iv/varying_density.csv": {
+    "rows": 240,
+    "sha256": "f129a6860dca450c8f1cdc5a68ae3b2beaf07edef2b814030979ebfecee0b62f"
+  },
+  "data/synthetic/phase_ix/courier_seed42.csv": {
+    "rows": 400,
+    "sha256": "0d197a1233a5859bb44585a0e5e2ee7c604e72f368960708f64ca580a9377dca"
+  },
+  "data/synthetic/phase_v/anomalies.csv": {
+    "rows": 240,
+    "sha256": "1066767b9d42093db8ade8287678b4d15f639e920928a24a6ab0524ea7a14def"
+  },
+  "data/synthetic/phase_v/autoregressive.csv": {
+    "rows": 240,
+    "sha256": "68de9d248ef8c30e74f5ff24c0336b28c806d746e7d0da1007f142cfbcb9c673"
+  },
+  "data/synthetic/phase_v/exogenous.csv": {
+    "rows": 240,
+    "sha256": "aa9480ae3e0477401d41a5f3b501a085007e9c9f535b8d8243822e254be88fa8"
+  },
+  "data/synthetic/phase_v/multivariate.csv": {
+    "rows": 240,
+    "sha256": "7646fda242f2422cc116e6dfdbdd8a6eadee905b97a9d48f822fdab9871ed860"
+  },
+  "data/synthetic/phase_v/regime.csv": {
+    "rows": 240,
+    "sha256": "d6b733a4af184e2e955f784856bf6d67a6af2b353846bdccb89da49415d983dd"
+  },
+  "data/synthetic/phase_v/trend_seasonal.csv": {
+    "rows": 240,
+    "sha256": "b73356df83ce724fadf7e6cedccd9fdc8bd6fb6999af4e686de5bdc9da4275d6"
+  },
+  "data/synthetic/phase_v/volatility.csv": {
+    "rows": 240,
+    "sha256": "2e4f8a6f75f41a26f72a1237cc3bb01330d6c400f839d66c9e250bb8a82e5e83"
+  },
+  "data/synthetic/phase_v/white_noise.csv": {
+    "rows": 240,
+    "sha256": "faf7e62ddc1bc9af9c454a1243b518f27055095d6df4691626f5be3cfa8504b9"
+  },
+  "data/synthetic/phase_viii/catalog.csv": {
+    "rows": 72,
+    "sha256": "2dc5dfdb3757f87c82021c1cc26b095766fc86e74d51eff08efd4a3f0db6e158"
+  },
+  "data/synthetic/phase_viii/questions.csv": {
+    "rows": 84,
+    "sha256": "8f0246abe89fb68b134494a95f8910230d605ddb8d38f93a1827b2cc09cccf55"
+  },
+  "data/synthetic/preparation.csv": {
+    "rows": 240,
+    "sha256": "49ff7bc03286a6da589bd78b2cefb9258bf1748f2283808a698eb19901d1cd16"
+  },
+  "data/synthetic/three_variables.csv": {
+    "rows": 240,
+    "sha256": "36f95c1378d3f5bcf74ded4b9b0ab3ae83209381be3f50134dd35e35c1afa29d"
+  }
+}

@@ -34,3 +34,22 @@ class Platform(unittest.TestCase):
             1,
             places=5,
         )
+
+    def test_roc_area_with_ties_and_vertical_segments(self):
+        import numpy as np
+        from sklearn.metrics import auc, roc_auc_score, roc_curve
+
+        from platform_lab.charts import average_roc
+
+        y = [0, 0, 1, 1, 0, 1]
+        scores = [[0.2, 0.1, 0.9, 0.8, 0.8, 0.9], [0.4, 0.2, 0.4, 0.2, 0.2, 0.5]]
+        x, t, sd = average_roc([roc_curve(y, p)[:2] for p in scores])
+        self.assertAlmostEqual(
+            auc(x, t), np.mean([roc_auc_score(y, p) for p in scores])
+        )
+        self.assertEqual((t[0], t[-1]), (0, 1))
+        self.assertTrue((sd >= 0).all())
+
+    def test_overflow(self):
+        response = TestClient(app).post("/predict", json={"features": [1e30] * 6})
+        self.assertEqual(response.status_code, 422)

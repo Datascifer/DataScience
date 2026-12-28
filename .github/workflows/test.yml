@@ -42,7 +42,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - name: Install all modeling and SQL dependencies
-        run: python -m pip install -c requirements-ci.txt -r requirements-ml.txt -r requirements-unsupervised.txt -r requirements-time-series.txt
+        run: python -m pip install -r requirements-core.txt -r requirements-tracking.txt
+      - run: python -m pip check && python -m pip list --format=freeze
+      - run: python scripts/check_release.py
       - name: Python regression tests
         run: python -m unittest discover -s tests -v
       - name: Native PostgreSQL and SQL dialect checks
@@ -62,10 +64,16 @@ jobs:
         run: Rscript -e 'install.packages(c("ggplot2", "cluster", "rpart"), repos="https://cloud.r-project.org")'
       - name: Earlier phase R smoke tests
         run: |
-          Rscript visualization/bivariate/r_templates.R
+          for scenario in univariate bivariate three_variables four_variables; do
+            Rscript "visualization/$scenario/r_templates.R"
+          done
           Rscript analysis/clustering/r_templates.R
-          Rscript probability/distributions/r_templates.R
-          Rscript statistical_analysis/descriptive/r_templates.R
+          for scenario in distributions multivariate sampling; do
+            Rscript "probability/$scenario/r_templates.R"
+          done
+          for scenario in descriptive diagnostics inference power; do
+            Rscript "statistical_analysis/$scenario/r_templates.R"
+          done
           Rscript machine_learning/supervised/r_templates.R
           Rscript unsupervised_learning/r_templates.R moons 2
   inference:
@@ -79,6 +87,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-inference.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m advanced_statistics.study
       - run: python -m advanced_statistics.adjust
       - run: |
@@ -100,10 +109,12 @@ jobs:
           python-version: "3.12"
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-neural.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m unittest discover -s deep_learning/tests -v
       - run: python -m deep_learning.data && python -m deep_learning.lab
       - run: python -m deep_learning.train --trials 2 --track
       - run: python -m deep_learning.plots
+      - run: python scripts/check_plots.py outputs/vii
       - run: sqlite3 outputs/vii/runs.db < deep_learning/compare.sql
   alternatives:
     runs-on: ubuntu-latest
@@ -121,6 +132,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ${{ matrix.packages }}
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m deep_learning.frameworks ${{ matrix.name }}
   r-torch:
     runs-on: ubuntu-latest
@@ -146,10 +158,12 @@ jobs:
           python-version: "3.12"
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-nlp.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m unittest discover -s nlp/tests -v
       - run: python -m nlp.run
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - run: Rscript nlp/check.R
+      - run: python scripts/check_plots.py outputs/viii
   reinforcement-learning:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -164,9 +178,11 @@ jobs:
           python-version: "3.12"
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-rl.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m unittest discover -s reinforcement_learning/tests -v
       - run: python -m reinforcement_learning.run --track
       - run: diff data/synthetic/phase_ix/courier_seed42.csv outputs/ix/42/offline.csv
       - run: sqlite3 outputs/ix/runs.db < reinforcement_learning/compare.sql
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - run: Rscript reinforcement_learning/check.R
+      - run: python scripts/check_plots.py outputs/ix

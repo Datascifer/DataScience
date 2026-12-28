@@ -2,11 +2,19 @@
 
 [Interactive GitDiagram](https://gitdiagram.com/datascifer/datascience) · [Repository README](../README.md)
 
-GitDiagram's interactive graph links components to their source on GitHub.
-It was generated from the published repository's default branch. It can be
-cached and may not include draft branches; use its Regenerate control after
-substantial changes to the default branch. The ASCII map below is maintained
-with this repository and works offline, on terminals, and in plain-text viewers.
+The external diagram is a generated overview. It can omit modules and show a cached version. Use the [complete phase index](release-guide.md) and these versioned maps for exact entry points.
+
+```text
+I–II data + statistics --> III–IV supervised + unsupervised --> V forecasting
+     |                           |                                 |
+     +--> VI inference           +--> VII neural --> VIII NLP, IX control
+     |                           |
+     +--> X local operations     +--> XI–XX scientific and applied research
+                                      |
+                               metrics + plots + reproducibility
+```
+
+The arrows indicate a suggested learning order. Environments are independent.
 
 ## Phase I: Data, exploration and modeling
 
@@ -137,8 +145,6 @@ alone as conclusions. Refer to the [Phase II data dictionary](../data/synthetic/
 [probability guide](../probability/README.md) and
 [statistical analysis guide](../statistical_analysis/README.md).
 
-The interactive GitDiagram link above continues to depict the default
-branch until Phase II is integrated there and its diagram is refreshed.
 
 ## Phase III: Classical machine learning
 
@@ -226,15 +232,9 @@ are independent entry points. There is no cloud execution.
 | [Explainability](../machine_learning/explainability/run.py) | Permutation, PDP/ICE, SHAP |
 | [Tests](../tests/test_phase_iii.py) | Python numerical and integration checks |
 
-The external GitDiagram depicts the default branch and may be cached.
-Regenerate the interactive graph after integrating any new phase. This local
-ASCII map documents the checked-out branch.
 
 ## Phase IV: Advanced unsupervised learning
 
-[Interactive GitDiagram](https://gitdiagram.com/datascifer/datascience) shows
-the default branch. The following checked-in ASCII graph is branch-aware
-documentation; regenerate the interactive view after Phase IV integration.
 
 ```text
  +---------------------------+    +------------------------------+
@@ -303,9 +303,6 @@ services are used.
 
 ## Phase V: Time series and temporal validation
 
-[Interactive GitDiagram](https://gitdiagram.com/datascifer/datascience) depicts
-the default branch; regenerate after integration. This ASCII map follows the
-checked-out branch.
 
 ```text
  +------------------------------------+
@@ -433,7 +430,6 @@ flowchart LR
                                   results.csv --> check.R
 ```
 
-[GitDiagram](https://gitdiagram.com/Datascifer/DataScience) follows the default branch. This branch map includes the draft changes.
 
 ```mermaid
 flowchart LR
@@ -470,7 +466,6 @@ flowchart LR
                               base R checks
 ```
 
-[GitDiagram](https://gitdiagram.com/Datascifer/DataScience) tracks the default branch. The following diagram covers Phase IX before merge.
 
 ```mermaid
 flowchart LR
@@ -487,7 +482,7 @@ flowchart LR
     G --> J[Seed stability and return plots]
 ```
 
-## X | [Platform](../platform_lab/)
+## Phase X | [Platform](../platform_lab/)
 
 ```text
 seed -> Pandera -> Polars -> Parquet -> DuckDB -> split
@@ -496,7 +491,7 @@ seed -> Pandera -> Polars -> Parquet -> DuckDB -> split
                           -> Dask drift -> MLflow + manifest
 ```
 
-## XI–XX | [Research runner](../research/)
+## Phases XI–XX | [Research runner](../research/)
 
 ```text
                          seed + output directory
