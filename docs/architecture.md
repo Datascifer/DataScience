@@ -379,3 +379,38 @@ study.generate --+--> study.analyze --> estimates + charts + CSV --> study.R
                  +--> adjust --> DoWhy backdoor estimate
                  +--> bayes  --> PyMC chains --> ArviZ traces + diagnostics
 ```
+
+## Phase VII | [Deep learning](../deep_learning/)
+
+```text
+                  +---- seeded tensor fixtures ----+
+                  |                                |
+                  v                                v
+      models.py + lab.py                    train.py (MLP)
+      /      |        \                   /       |       \
+  vision  sequences   graphs           loaders   Optuna    baseline
+      \      |        /                   \       |       /
+       29 step checks                     best validation fit
+             |                             |             |
+         models.csv                    best.pt      SQLite + MLflow
+                                           |             |
+                                        plots.py     compare.sql
+
+    Keras / Flax --> frameworks.py       R Torch --> torch.R
+```
+
+### CNN with self-attention
+
+```mermaid
+flowchart LR
+  A[16 x 16 image] --> B[Convolution and pooling]
+  B --> C[16 spatial tokens]
+  C --> D[Position embedding]
+  D --> E[Two attention heads]
+  E --> F[Mean pooling]
+  F --> G[Two logits]
+  E --> H[Attention map]
+  G --> I[Class gradient]
+  B --> J[Grad-CAM]
+  I --> J
+```

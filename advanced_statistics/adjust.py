@@ -1,5 +1,6 @@
 import numpy as np
 from dowhy import CausalModel
+
 from .study import generate
 
 

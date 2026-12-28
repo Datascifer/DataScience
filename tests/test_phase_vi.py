@@ -1,5 +1,6 @@
 import unittest
-from advanced_statistics.study import generate, analyze, experiment
+
+from advanced_statistics.study import analyze, experiment, generate
 
 
 class Inference(unittest.TestCase):

@@ -1,0 +1,11 @@
+# Install torch from the desired CPU or CUDA index first.
+torch>=2.5,<3
+numpy>=2,<2.4
+pandas>=2.2,<3
+scikit-learn>=1.6,<1.9
+matplotlib>=3.9,<3.11
+umap-learn>=0.5.7
+optuna>=4,<5
+mlflow-skinny>=3,<4
+sqlalchemy>=2,<3
+alembic>=1.14

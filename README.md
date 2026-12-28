@@ -345,3 +345,7 @@ translation parity is distinct from native warehouse execution.
 ## Phase VI | [Advanced statistics](advanced_statistics/)
 
 Run synthetic causal, survival, experimental and hierarchical studies with known effects.
+
+## Phase VII | [Deep learning](deep_learning/)
+
+Explore 29 compact PyTorch examples, seeded tensor datasets, a complete MLP training loop, and Keras, Flax and R Torch training checks. See the [GitDiagram guide and ASCII maps](docs/architecture.md).
