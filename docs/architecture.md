@@ -139,3 +139,93 @@ alone as conclusions. Refer to the [Phase II data dictionary](../data/synthetic/
 
 The interactive GitDiagram link above continues to depict the default
 branch until Phase II is integrated there and its diagram is refreshed.
+
+## Phase III: Classical machine learning
+
+```text
+                +----------------------------------+
+                | data/generate_phase_iii.py       |
+                | 11 fixtures / 2,640 default rows |
+                +----------------+-----------------+
+                                 |
+                                 v
+                +----------------------------------+
+                | common.py: features / target     |
+                | exclude metadata, split groups  |
+                +----------------+-----------------+
+                                 |
+                  +--------------+---------------+
+                  |                              |
+                  v                              v
+     +---------------------------+      +----------------------+
+     | TRAINING DATA (75%)       |      | HOLDOUT DATA (25%)   |
+     | CV split; fold-only fit   |      | No tuning / selection|
+     +-------------+-------------+      +-----------+----------+
+                   |                                |
+                   v                                |
+     +-----------------------------+                |
+     | preprocessing/pipelines.py  |                |
+     | impute / scale / encode     |                |
+     | selection / resampling      |                |
+     +-------------+---------------+                |
+                   |                                |
+        +----------+----------+                     |
+        |                     |                     |
+        v                     v                     |
+ +--------------+      +-------------------+        |
+ | CLASSIFIERS  |      | REGRESSORS        |        |
+ | logistic/NB  |      | linear / robust   |        |
+ | SVM/KNN/tree |      | kernel / GLM      |        |
+ +------+-------+      +---------+---------+        |
+        |                        |                  |
+        +------------+-----------+                  |
+                     v                              |
+         +-----------------------+                  |
+         | ensemble.py           |                  |
+         | forests / boosting    |                  |
+         | XGB / LGBM / CatBoost  |                  |
+         | voting / stacking     |                  |
+         +-----------+-----------+                  |
+                     |                              |
+                     v                              |
+        +-------------------------+                 |
+        | TRAINING CV comparison  |                 |
+        | rank macro F1 or RMSE   |                 |
+        | select / refit winner   |                 |
+        +------------+------------+                 |
+                     +-----------+------------------+
+                                 v
+         +-----------------------------------------+
+         | HOLDOUT: metrics / predictions / plots  |
+         | timings / Python allocations/model size |
+         +--------------------+--------------------+
+                              |
+            +-----------------+------------------+
+            |                                    |
+            v                                    v
+  +-----------------------+          +-------------------------+
+  | outputs/phase_iii/    |          | Optional local MLflow   |
+  | PNG / HTML / CSV/JSON |          | SQLite + local artifacts|
+  +-----------------------+          +-------------------------+
+```
+
+Additional training-only workflows demonstrate feature selection, nested CV,
+hyperparameter optimization, imbalance mitigation, probability calibration
+and threshold selection; post-hoc interpretation uses permutation importance,
+PDP/ICE and SHAP. Native categorical CatBoost and the R numerical workflow
+are independent entry points. There is no cloud execution.
+
+| Entry point | Purpose |
+|---|---|
+| [Machine learning guide](../machine_learning/README.md) | Model catalog, CLI commands, limitations |
+| [Fixture dictionary](../data/synthetic/phase_iii/README.md) | Eleven synthetic scenarios |
+| [Benchmark](../machine_learning/benchmarking/run.py) | Training CV and held-out evaluation |
+| [Feature engineering](../machine_learning/feature_engineering/run.py) | Interaction and selection comparison |
+| [Optimization](../machine_learning/model_selection/tuning.py) | Grid, random, Optuna, nested CV |
+| [Imbalance](../machine_learning/evaluation/imbalance.py) | Resampling and calibration |
+| [Explainability](../machine_learning/explainability/run.py) | Permutation, PDP/ICE, SHAP |
+| [Tests](../tests/test_phase_iii.py) | Python numerical and integration checks |
+
+The diagram is maintained on this branch. The external GitDiagram continues
+to depict the default branch until Phase II and III are integrated and the
+interactive graph is regenerated.

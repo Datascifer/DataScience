@@ -19,6 +19,7 @@
 [Architecture map (ASCII)](docs/architecture.md) |
 [Data dictionary](data/synthetic/README.md) |
 [Quick start](#python-quick-start) |
+[Classical ML](machine_learning/README.md) |
 [Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
@@ -73,8 +74,10 @@ data/
   generate_synthetic.py      # NumPy random generation and pandas CSV export
   preparation.py             # pandas and Polars equivalent workflows
   generate_phase_ii.py       # probability and inference fixtures
+  generate_phase_iii.py      # classical ML fixtures
   synthetic/                 # Phase I CSV files + Phase II subfolder
     phase_ii/                # distribution, joint, inference, diagnostic data
+    phase_iii/               # 11 supervised-learning data scenarios
 visualization/
   common.py                  # shared output helpers and command-line runner
   univariate/                # histograms, KDE, ECDF, box plots
@@ -94,12 +97,23 @@ statistical_analysis/
   inference/                 # tests, effect sizes, confidence intervals
   diagnostics/               # Q-Q, P-P, likelihood, AIC and BIC
   power/                     # prospective sample-size and power analysis
+machine_learning/
+  supervised/               # classifiers, regressors, boosters, R counterparts
+  preprocessing/            # leakage-safe pipelines
+  feature_engineering/       # interactions and feature selection
+  model_selection/           # grid/random/Optuna and nested CV
+  evaluation/                # metrics, diagnostic plots, imbalance/calibration
+  explainability/            # permutation importance, PDP/ICE, SHAP
+  benchmarking/              # model comparison, optional local MLflow
 docs/
   architecture.md            # ASCII architecture and interactive GitDiagram link
 tests/
+  test_phase_iii.py          # supervised ML and pipeline integration
   test_phase_ii.py           # probability and inference calculations / plots
   test_templates.py          # reproducibility, numerical checks and plot smoke tests
 requirements.txt
+requirements-ml.txt
+requirements-tracking.txt
 ```
 
 Every visualization scenario and clustering folder contains a
@@ -213,3 +227,28 @@ Phase II outputs are generated under `outputs/phase_ii/`; R counterparts
 write to `outputs/r/phase_ii/`. Plotting examples include static and offline
 interactive charts. The data are wholly synthetic and all inference examples
 are educational, not empirical findings.
+
+
+## Phase III — Classical machine learning
+
+Adds 11 synthetic datasets, an extensible classifier/regressor registry,
+CPU XGBoost, LightGBM and CatBoost, leakage-safe pipelines, feature selection,
+training-only model comparison, nested CV, grid/random/Optuna tuning,
+imbalance mitigation, calibration, predictive diagnostics, SHAP and optional
+local MLflow tracking.
+
+- [Classical ML guide](machine_learning/README.md)
+- [Phase III synthetic datasets](data/synthetic/phase_iii/README.md)
+- [Phase III architecture](docs/architecture.md#phase-iii-classical-machine-learning)
+
+```bash
+python -m pip install -r requirements-ml.txt
+python -m machine_learning.benchmarking.run --scenario nonlinear
+python -m machine_learning.benchmarking.run --scenario regression
+python -m unittest discover -s tests -v
+```
+
+Optional booster, Optuna, SHAP and imbalance tests require the ML dependencies.
+Model performance on synthetic fixtures is educational, not evidence of
+real-world generalization. R counterparts are provided for numeric classical
+ML comparisons; verify them in an installed R environment.
