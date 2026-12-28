@@ -55,3 +55,40 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends r-base-core r-cran-shiny
       - run: Rscript test.R
         working-directory: dashboards/r
+  private:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: dashboards/private
+    env:
+      CURRENT_MODE: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt && python -m pip check
+      - name: Check migrations, production settings and SQLite
+        run: |
+          python local_env.py
+          export DJANGO_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_urlsafe(56))')
+          python manage.py makemigrations --check --dry-run
+          python production_check.py
+          python manage.py collectstatic --noinput
+          python manage.py test
+      - name: Build container, migrate PostgreSQL and test authenticated routes
+        run: |
+          docker compose config --quiet
+          docker compose build web
+          docker compose up -d --wait --wait-timeout 120 web
+          docker compose exec -T web python manage.py test
+          docker compose exec -T web python manage.py import_solar
+          curl -fsS http://127.0.0.1:8013/ready/ | grep -q ready
+          curl -fsS http://127.0.0.1:8013/static/current.css > /dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8013/export/)" = 302
+          curl -fsSL http://127.0.0.1:8013/ | grep -q csrfmiddlewaretoken
+      - if: failure()
+        run: docker compose logs --tail 60
+      - if: always()
+        run: docker compose down -v
