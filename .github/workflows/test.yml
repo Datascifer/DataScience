@@ -1,0 +1,70 @@
+name: Python and R validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test_user -d test_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMBA_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+      TEST_POSTGRES_DSN: postgresql://test_user:local_ci_only@127.0.0.1:5432/test_db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install all modeling and SQL dependencies
+        run: python -m pip install -c requirements-ci.txt -r requirements-ml.txt -r requirements-unsupervised.txt -r requirements-time-series.txt
+      - name: Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Native PostgreSQL and SQL dialect checks
+        run: python -m sql.dialects.run --postgres-from-env
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "release"
+          use-public-rspm: true
+      - name: Base R Phase V numerical and plot tests
+        run: Rscript tests/r/test_phase_v.R
+      - name: Install baseline chart dependencies
+        run: Rscript -e 'install.packages(c("ggplot2", "cluster", "rpart"), repos="https://cloud.r-project.org")'
+      - name: Earlier phase R smoke tests
+        run: |
+          Rscript visualization/bivariate/r_templates.R
+          Rscript analysis/clustering/r_templates.R
+          Rscript probability/distributions/r_templates.R
+          Rscript statistical_analysis/descriptive/r_templates.R
+          Rscript machine_learning/supervised/r_templates.R
+          Rscript unsupervised_learning/r_templates.R moons 2
