@@ -13,7 +13,11 @@
                Explore  /  Visualize  /  Model
 ```
 
-**Reusable statistical analysis and visualization templates in Python and R.**
+**Phases I–XX · Python and R templates for data science and applied research**
+
+[Versioned guide and visualization index](docs/release-guide.md) |
+[Release notes](RELEASE.md) |
+[Fixture inventory](docs/fixtures.json)
 
 [Interactive architecture (GitDiagram)](https://gitdiagram.com/datascifer/datascience) |
 [Architecture map (ASCII)](docs/architecture.md) |
@@ -26,8 +30,7 @@
 [Tests](#tests)
 
 A growing reference library for exploratory data analysis (EDA), visualization,
-statistical modeling and machine learning in Python and R. Each example uses
-small, artificial datasets so it can be run offline after installing dependencies.
+statistical modeling and machine learning in Python and R. Most examples use seeded synthetic data. The descriptive science panel includes packaged Iris measurements and an imaging phantom. Optional service integrations have separate prerequisites.
 The existing legacy files are retained.
 
 ## Workflow
@@ -71,6 +74,8 @@ color and size, and pairwise scatter matrices. PCA in the clustering example is
 a visualization projection, not the space used for fitting the clusters.
 
 ## Repository map
+
+For the complete 20-phase directory, see the [release guide](docs/release-guide.md). The tree below focuses on the introductory through time-series templates.
 
 ```text
 data/
@@ -152,7 +157,7 @@ Matplotlib, Seaborn and Plotly functions. R uses ggplot2 and base R graphics.
 
 ## Python quick start
 
-Use Python 3.10+ (tested locally with 3.12), and run all commands from the
+Use Python 3.12, and run all commands from the
 repository root. Install dependencies in a virtual environment.
 
 ```bash
@@ -234,7 +239,11 @@ illustrative, not observations from a real population.
 
 ## Tests
 
+For the core regression suite, install the additional packages below. The base quick start covers the introductory templates. See the [environment matrix](docs/release-guide.md) for separate Bayesian, NLP, neural and research environments.
+
 ```bash
+python -m pip install -r requirements-core.txt
+python -m pip check
 python -m unittest discover -s tests -v
 ```
 
@@ -251,7 +260,7 @@ folders while retaining all Phase I examples.
 - [Descriptive statistics, inference, diagnostics, and power](statistical_analysis/README.md)
 - [Phase II synthetic datasets](data/synthetic/phase_ii/README.md)
 
-Generate fixtures with `python -m data.generate_phase_ii`; run all
+Generate fixtures with `python -m data.generate_phase_ii`; run the core
 Python regression tests with `python -m unittest discover -s tests -v`.
 Phase II outputs are generated under `outputs/phase_ii/`; R counterparts
 write to `outputs/r/phase_ii/`. Plotting examples include static and offline

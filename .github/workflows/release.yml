@@ -1,0 +1,44 @@
+name: Publish v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+permissions: {}
+concurrency: release-v1.0.0
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Datascifer/DataScience'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify tested tree and publish the initial version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = 1.0.0
+          repo="repos/$GITHUB_REPOSITORY"
+          head=$(gh api "$repo/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.head.ref=="release/v1.0.0" and .base.ref=="main") | .head.sha' | head -1)
+          test -n "$head"
+          test "$(gh api "$repo/git/commits/$head" --jq .tree.sha)" = "$(git rev-parse 'HEAD^{tree}')"
+          for workflow in test.yml labs.yml; do
+            url="$repo/actions/workflows/$workflow/runs?event=pull_request&head_sha=$head"
+            for attempt in {1..40}; do
+              result=$(gh api "$url" --jq '.workflow_runs[0].conclusion // "pending"')
+              if [[ "$result" != pending ]]; then break; fi
+              sleep 15
+            done
+            test "$result" = success
+          done
+          test "$(gh api "$repo/git/matching-refs/tags/v1.0.0" --jq '[.[] | select(.ref=="refs/tags/v1.0.0")] | length')" = 0
+          git archive --format=zip --prefix=DataScience-1.0.0/ -o DataScience-1.0.0.zip HEAD
+          sha256sum DataScience-1.0.0.zip > SHA256SUMS
+          gh release create v1.0.0 DataScience-1.0.0.zip SHA256SUMS docs/fixtures.json --target "$GITHUB_SHA" --title "DataScience v1.0.0 · Phases I–XX" --notes-file RELEASE.md

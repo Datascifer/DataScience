@@ -15,9 +15,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-platform.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m unittest discover -s platform_lab/tests -v
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - run: Rscript platform_lab/check.R
+      - run: python scripts/check_plots.py outputs/x
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: torchrun --standalone --nproc-per-node=2 -m platform_lab.ddp
   research:
@@ -30,10 +32,13 @@ jobs:
           python-version: "3.12"
       - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-research.txt
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python -m unittest discover -s research/tests -v
       - run: python -c 'from research.xiii_vision import backbones; backbones()'
       - run: sudo apt-get update && sudo apt-get install -y r-base-core
       - run: Rscript research/check.R
+      - run: python scripts/check_plots.py outputs/research-ci
       - run: pip install jax 'mcp>=1,<2'
+      - run: python -m pip check && python -m pip list --format=freeze
       - run: python research/ports/decay.py
       - run: python -c 'from research.mcp_server import average_first; assert average_first(4)==2.5'

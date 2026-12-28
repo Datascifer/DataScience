@@ -8,26 +8,42 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import auc, roc_curve
 
 
+def average_roc(paths):
+    """Average piecewise linear ROCs while retaining both sides of vertical jumps."""
+    grid = np.unique(np.concatenate([x for x, _ in paths]))
+    values = []
+    for x, y in paths:
+        right = np.interp(grid, x, y)
+        left = right.copy()
+        unique, first = np.unique(x, return_index=True)
+        left[np.searchsorted(grid, unique)] = y[first]
+        values.append(np.column_stack((left, right)).ravel())
+    return np.repeat(grid, 2), np.mean(values, axis=0), np.std(values, axis=0)
+
+
 def curves(y, p, folds, binary_scores):
     y = np.asarray(y)
     p = np.asarray(p)
     if (
         p.ndim != 2
+        or p.shape[1] < 2
+        or y.ndim != 1
+        or y.dtype.kind not in "iu"
         or not np.array_equal(np.unique(y), np.arange(p.shape[1]))
         or len(y) != len(p)
         or not np.isfinite(p).all()
     ):
         raise ValueError("Need one score column for each observed class 0..K-1")
     labels = np.eye(p.shape[1])[y]
-    grid = np.linspace(0, 1, 501)
+
     results = {}
     rates = []
     for i in range(p.shape[1]):
         x, t, _ = roc_curve(labels[:, i], p[:, i])
         results[f"Class {i} vs rest"] = (x, t)
-        rates.append(np.interp(grid, x, t))
+        rates.append((x, t))
     results["Micro"] = roc_curve(labels.ravel(), p.ravel())[:2]
-    results["Macro"] = (grid, np.mean(rates, axis=0))
+    results["Macro"] = average_roc(rates)[:2]
     binary = roc_curve(y == 1, binary_scores)[:2]
     results["Binary (class 1)"] = binary
     band = []
@@ -35,10 +51,10 @@ def curves(y, p, folds, binary_scores):
         if len(np.unique(truth)) != 2:
             raise ValueError("Both classes required per fold")
         x, t, _ = roc_curve(truth, scores)
-        band.append(np.interp(grid, x, t))
+        band.append((x, t))
     if not band:
         raise ValueError("Missing folds")
-    return results, grid, np.mean(band, 0), np.std(band, 0)
+    return results, *average_roc(band)
 
 
 def report(out, y, p, folds, features, actual, pred, binary_scores):
@@ -56,6 +72,7 @@ def report(out, y, p, folds, features, actual, pred, binary_scores):
     fig, axes = plt.subplots(2, 4, figsize=(17, 8), layout="constrained")
     html = make_subplots(rows=2, cols=4, subplot_titles=titles)
     areas = {}
+    z = PCA(2).fit_transform(features)
     for i, ax in enumerate(axes.flat):
         ax.set_title(titles[i])
         col = i % 4 + 1
@@ -97,20 +114,13 @@ def report(out, y, p, folds, features, actual, pred, binary_scores):
                 data[names[0]] = (x, mean)
             for name in names:
                 f, t = data[name]
-                areas[name] = (
-                    float(
-                        np.mean([auc(*data[k]) for k in data if k.startswith("Class")])
-                    )
-                    if name == "Macro"
-                    else float(auc(f, t))
-                )
+                areas[name] = float(auc(f, t))
                 label = f"{name} {areas[name]:.3f}"
                 ax.plot(f, t, label=label)
                 html.add_trace(go.Scatter(x=f, y=t, name=label, mode="lines"), row, col)
             ax.legend(fontsize=8, loc="lower right")
             a, b = "False positive rate", "True positive rate"
         else:
-            z = PCA(2).fit_transform(features)
             u, v, a, b = [
                 (actual, pred, "Observed", "Predicted"),
                 (pred, actual - pred, "Fitted", "Residual"),
