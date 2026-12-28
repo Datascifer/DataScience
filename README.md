@@ -341,3 +341,7 @@ final holdout. Point detection uses current and past observations only;
 structural break detection and STL are explicitly retrospective. All data
 and metrics are synthetic, not estimates of real-world performance. SQL
 translation parity is distinct from native warehouse execution.
+
+## Phase VI | [Advanced statistics](advanced_statistics/)
+
+Run synthetic causal, survival, experimental and hierarchical studies with known effects.

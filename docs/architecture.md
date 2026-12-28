@@ -371,3 +371,11 @@ Future-known regressors require explicit availability at forecast origin;
 future companion observations and synthetic truth never enter the forecasts.
 For point anomaly detection, actual observations are received sequentially.
 A retrospective segmentation or decomposition is not an online forecast.
+
+## Phase VI | [Inference](../advanced_statistics/)
+
+```text
+study.generate --+--> study.analyze --> estimates + charts + CSV --> study.R
+                 +--> adjust --> DoWhy backdoor estimate
+                 +--> bayes  --> PyMC chains --> ArviZ traces + diagnostics
+```
