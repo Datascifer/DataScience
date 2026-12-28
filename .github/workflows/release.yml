@@ -1,11 +1,11 @@
-name: Publish v1.0.0
+name: Publish v1.1.0
 on:
   push:
     branches: [main]
     paths: [VERSION]
   workflow_dispatch:
 permissions: {}
-concurrency: release-v1.0.0
+concurrency: release-v1.1.0
 jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'Datascifer/DataScience'
@@ -18,15 +18,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify tested tree and publish the initial version
+      - name: Verify tested tree and publish the benchmark release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(cat VERSION)" = 1.0.0
+          test "$(cat VERSION)" = 1.1.0
           repo="repos/$GITHUB_REPOSITORY"
-          head=$(gh api "$repo/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.head.ref=="release/v1.0.0" and .base.ref=="main") | .head.sha' | head -1)
+          head=$(gh api "$repo/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.head.ref=="release/v1.1.0" and .base.ref=="main") | .head.sha' | head -1)
           test -n "$head"
           test "$(gh api "$repo/git/commits/$head" --jq .tree.sha)" = "$(git rev-parse 'HEAD^{tree}')"
           for workflow in test.yml labs.yml; do
@@ -37,8 +37,12 @@ jobs:
               sleep 15
             done
             test "$result" = success
+            if [[ "$workflow" = labs.yml ]]; then run_id=$(gh api "$url" --jq '.workflow_runs[0].id'); fi
           done
-          test "$(gh api "$repo/git/matching-refs/tags/v1.0.0" --jq '[.[] | select(.ref=="refs/tags/v1.0.0")] | length')" = 0
-          git archive --format=zip --prefix=DataScience-1.0.0/ -o DataScience-1.0.0.zip HEAD
-          sha256sum DataScience-1.0.0.zip > SHA256SUMS
-          gh release create v1.0.0 DataScience-1.0.0.zip SHA256SUMS docs/fixtures.json --target "$GITHUB_SHA" --title "DataScience v1.0.0 · Phases I–XX" --notes-file RELEASE.md
+          test "$(gh api "$repo/git/matching-refs/tags/v1.1.0" --jq '[.[] | select(.ref=="refs/tags/v1.1.0")] | length')" = 0
+          git archive --format=zip --prefix=DataScience-1.1.0/ -o DataScience-1.1.0.zip HEAD
+          gh run download "$run_id" -n cpu-benchmark -D cpu
+          for file in environment.json samples.csv summary.csv latency.png; do test -s "cpu/$file"; done
+          zip -j cpu-benchmark.zip cpu/environment.json cpu/samples.csv cpu/summary.csv cpu/latency.png
+          sha256sum DataScience-1.1.0.zip cpu-benchmark.zip docs/fixtures.json | sed 's|  docs/|  |' > SHA256SUMS
+          gh release create v1.1.0 DataScience-1.1.0.zip cpu-benchmark.zip SHA256SUMS docs/fixtures.json --target "$GITHUB_SHA" --title "DataScience v1.1.0 · Benchmarks and galleries" --notes-file RELEASE.md
