@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current · Private solar report</title>
+  <link href="{% static 'current.css' %}" rel="stylesheet">
+</head>
+<body>
+<header><nav>
+  <b><span>ϟ</span> Current</b>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+  {% else %}Private workspace{% endif %}
+</nav></header>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

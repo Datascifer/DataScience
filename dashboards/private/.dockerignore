@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!manage.py
+!current/
+!current/**
+!ledger/
+!ledger/**
+**/__pycache__/
+**/*.pyc

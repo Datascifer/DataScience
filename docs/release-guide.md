@@ -1,6 +1,8 @@
-# DataScience v1.2.0 | Reproduction and visualization guide
+# DataScience v1.3.0 | Reproduction and visualization guide
 
-[Dashboard and data application guide](../dashboards/README.md) · [Tested static bundle](https://github.com/Datascifer/DataScience/releases/download/v1.2.0/dashboard-static.zip)
+[Private dashboard and deployment guide](../dashboards/private/README.md)
+
+[Dashboard and data application guide](../dashboards/README.md) · [Tested static bundle](https://github.com/Datascifer/DataScience/releases/download/v1.3.0/dashboard-static.zip)
 
 [Visualization galleries](gallery/README.md) · [CPU and CUDA benchmark protocol](../benchmarks/README.md)
 

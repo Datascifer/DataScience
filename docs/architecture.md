@@ -563,3 +563,23 @@ flowchart TD
   V --> M[D3 matrix]
   V --> F[Observable Plot and ECharts]
 ```
+
+## v1.3.0 private dashboard
+
+[Deployment guide](../dashboards/private/README.md) · [Access checks](../dashboards/private/ledger/views.py) · [Schema](../dashboards/private/ledger/models.py) · [Compose](../dashboards/private/compose.yaml)
+
+The private application runs independently. The public templates never connect to this database. The diagram supplements the generated GitDiagram view.
+
+```mermaid
+flowchart TD
+  C[Validated CSV import] --> DB[(SQLite or PostgreSQL)]
+  U[Browser] --> A[Django session and CSRF]
+  A --> S[Assigned sites]
+  DB --> S
+  S --> W[Filtered readings]
+  W --> H[HTML report]
+  W --> E[Export permission required]
+  E --> F[CSV response]
+```
+
+The local container stack waits for a healthy PostgreSQL service and successful migrations before starting Gunicorn. The production profile expects an external HTTPS endpoint and PostgreSQL certificate verification.
